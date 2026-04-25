@@ -2,14 +2,38 @@
   "title": "Tea Cards",
   "subtitle": "Каталог карточек о китайском чае и способах заваривания",
   "categories": [
-    { "key": "puer",      "label": "Пуэр" },
-    { "key": "red",       "label": "Красный" },
-    { "key": "black",     "label": "Чёрный" },
-    { "key": "oolong",    "label": "Улун" },
-    { "key": "green",     "label": "Зелёный" },
-    { "key": "white",     "label": "Белый" },
-    { "key": "yellow",    "label": "Жёлтый" },
-    { "key": "method",    "label": "Способы заваривания" }
+    {
+      "key": "puer",
+      "label": "Пуэр"
+    },
+    {
+      "key": "red",
+      "label": "Красный"
+    },
+    {
+      "key": "black",
+      "label": "Чёрный"
+    },
+    {
+      "key": "oolong",
+      "label": "Улун"
+    },
+    {
+      "key": "green",
+      "label": "Зелёный"
+    },
+    {
+      "key": "white",
+      "label": "Белый"
+    },
+    {
+      "key": "yellow",
+      "label": "Жёлтый"
+    },
+    {
+      "key": "method",
+      "label": "Способы заваривания"
+    }
   ],
   "cards": [
     {
@@ -32,6 +56,20 @@
       "name": "Заваривание проливом",
       "subtitle": "Гайвань · 5 г / 100 мл · короткие проливы",
       "category": "method"
+    },
+    {
+      "id": "jin-jun-mei",
+      "file": "jin-jun-mei.html",
+      "name": "Цзинь Цзюнь Мэй",
+      "subtitle": "金骏眉 · «Золотые брови» · Тунму, Уишань, Фуцзянь",
+      "category": "red"
+    },
+    {
+      "id": "rou-gui",
+      "file": "rou-gui.html",
+      "name": "Жоу Гуй",
+      "subtitle": "肉桂 · «Корица» · уишаньский яньча, Фуцзянь",
+      "category": "oolong"
     }
   ]
 }
