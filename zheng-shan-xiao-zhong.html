@@ -75,6 +75,13 @@ a,button,[role="button"]{transition:color var(--t),background var(--t),border-co
 .header-nav a:hover{color:var(--text)}
 .theme-toggle{width:36px;height:36px;border-radius:var(--r-full);border:1px solid var(--border);display:grid;place-items:center;transition:all var(--t);color:var(--muted)}
 .theme-toggle:hover{background:var(--offset);color:var(--text)}
+.header-actions{display:flex;align-items:center;gap:var(--s-2)}
+.catalog-link{display:inline-flex;align-items:center;gap:var(--s-2);height:36px;padding:0 var(--s-4);border-radius:var(--r-full);border:1px solid var(--border);font-size:var(--sm);font-weight:500;color:var(--muted);text-decoration:none;transition:all var(--t);white-space:nowrap}
+.catalog-link:hover{background:var(--offset);color:var(--text);border-color:var(--text)}
+.catalog-link svg{width:14px;height:14px;flex-shrink:0;transition:transform var(--t)}
+.catalog-link:hover svg{transform:translateX(-2px)}
+.catalog-link span{display:inline}
+@media(max-width:480px){.catalog-link span{display:none}.catalog-link{padding:0;width:36px;justify-content:center}}
 @media(max-width:720px){.header-nav{display:none}}
 
 /* ─── Hero ─── */
@@ -248,9 +255,15 @@ a,button,[role="button"]{transition:color var(--t),background var(--t),border-co
         <a href="#brewing">Заваривание</a>
         <a href="#similar">Похожие чаи</a>
       </nav>
+      <div class="header-actions">
+        <a class="catalog-link" href="index.html" aria-label="Вернуться в каталог">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Каталог</span>
+        </a>
       <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
+      </div>
     </div>
   </div>
 </header>
