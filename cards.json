@@ -1,0 +1,37 @@
+{
+  "title": "Tea Cards",
+  "subtitle": "Каталог карточек о китайском чае и способах заваривания",
+  "categories": [
+    { "key": "puer",      "label": "Пуэр" },
+    { "key": "red",       "label": "Красный" },
+    { "key": "black",     "label": "Чёрный" },
+    { "key": "oolong",    "label": "Улун" },
+    { "key": "green",     "label": "Зелёный" },
+    { "key": "white",     "label": "Белый" },
+    { "key": "yellow",    "label": "Жёлтый" },
+    { "key": "method",    "label": "Способы заваривания" }
+  ],
+  "cards": [
+    {
+      "id": "puer",
+      "file": "puer.html",
+      "name": "Пуэр",
+      "subtitle": "普洱茶 · Постферментированный чай из Юньнани",
+      "category": "puer"
+    },
+    {
+      "id": "zheng-shan-xiao-zhong",
+      "file": "zheng-shan-xiao-zhong.html",
+      "name": "Чжэн Шань Сяо Чжун",
+      "subtitle": "正山小种 · Первый красный (чёрный) чай в истории",
+      "category": "red"
+    },
+    {
+      "id": "proliv-brewing",
+      "file": "proliv-brewing.html",
+      "name": "Заваривание проливом",
+      "subtitle": "Гайвань · 5 г / 100 мл · короткие проливы",
+      "category": "method"
+    }
+  ]
+}

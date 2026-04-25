@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>正山小种 — Чжэн Шань Сяо Чжун</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN TOKENS — Чжэн Шань Сяо Чжун Card System
+   Art direction: дым · сосна · горы Уишань · история
+   Palette: тёмно-янтарные, дымчато-коричневые тона + красный акцент
+   ═══════════════════════════════════════════════════════ */
+:root,[data-theme="light"]{
+  --bg:#f5f0eb;--surface:#fff;--surface-2:#faf8f5;--offset:#ede8e0;--offset-2:#e4ddd3;
+  --divider:#e0d9cf;--border:#d8d0c5;
+  --text:#1c1712;--muted:#6e6259;--faint:#a89e93;--inverse:#fff;
+  /* акценты */
+  --red:#c43a2a;--red-light:#faebe8;
+  --amber:#b56020;--amber-light:#f7ead8;
+  --smoke:#5c4f43;--smoke-light:#ede6de;
+  --pine:#2e5e2e;--pine-light:#e5f0e5;
+  --gold:#b8871a;--gold-light:#f5e8cc;
+  --brown:#7a4820;--brown-light:#f2e4d4;
+  /* тени */
+  --shadow-sm:0 1px 2px rgba(28,23,18,.05);
+  --shadow-md:0 4px 16px rgba(28,23,18,.09);
+  --shadow-lg:0 20px 48px rgba(28,23,18,.11);
+  /* радиусы */
+  --r-sm:.375rem;--r-md:.5rem;--r-lg:.75rem;--r-xl:1rem;--r-2xl:1.5rem;--r-full:9999px;
+  /* отступы */
+  --s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.25rem;--s-6:1.5rem;
+  --s-8:2rem;--s-10:2.5rem;--s-12:3rem;--s-16:4rem;--s-20:5rem;--s-24:6rem;
+  --t:180ms cubic-bezier(.16,1,.3,1);
+  /* типографика */
+  --xs:clamp(.75rem,.7rem + .2vw,.8125rem);
+  --sm:clamp(.875rem,.82rem + .2vw,.9375rem);
+  --base:clamp(1rem,.95rem + .25vw,1.0625rem);
+  --lg:clamp(1.125rem,1rem + .5vw,1.375rem);
+  --xl:clamp(1.5rem,1.2rem + 1vw,2rem);
+  --2xl:clamp(2rem,1.2rem + 2vw,3rem);
+  --hero:clamp(3.5rem,1rem + 8vw,8rem);
+}
+[data-theme="dark"]{
+  --bg:#0e0c0a;--surface:#151210;--surface-2:#1a1714;--offset:#1f1c18;--offset-2:#26221d;
+  --divider:#26221d;--border:#302b24;
+  --text:#ece4da;--muted:#9e9086;--faint:#5e5650;--inverse:#0e0c0a;
+  --red:#e06050;--red-light:#2a1210;
+  --amber:#d48040;--amber-light:#2e1a08;
+  --smoke:#b0a090;--smoke-light:#1e1a14;
+  --pine:#5a9a5a;--pine-light:#0e1e0e;
+  --gold:#d4a83c;--gold-light:#2a2008;
+  --brown:#c47840;--brown-light:#2a1808;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow-md:0 4px 16px rgba(0,0,0,.5);--shadow-lg:0 20px 48px rgba(0,0,0,.6);
+}
+/* ─── Reset & Base ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:'Satoshi','Inter',system-ui,sans-serif;font-size:var(--base);line-height:1.6;color:var(--text);background:var(--bg);min-height:100dvh;transition:background var(--t),color var(--t)}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.02em;line-height:1.1}
+p{color:var(--muted);max-width:72ch}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+svg{display:block}
+img{display:block;max-width:100%;height:auto}
+.container{max-width:1100px;margin-inline:auto;padding-inline:var(--s-6)}
+a,button,[role="button"]{transition:color var(--t),background var(--t),border-color var(--t),box-shadow var(--t)}
+
+/* ─── Header ─── */
+.site-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in oklab,var(--bg) 82%,transparent);border-bottom:1px solid var(--divider)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding-block:var(--s-4)}
+.brand{display:flex;align-items:center;gap:var(--s-2);font-weight:700;font-size:var(--base);text-decoration:none;color:var(--text)}
+.brand-icon{width:28px;height:28px;flex-shrink:0}
+.header-nav{display:flex;gap:var(--s-6);font-size:var(--sm);color:var(--muted)}
+.header-nav a{text-decoration:none;transition:color var(--t)}
+.header-nav a:hover{color:var(--text)}
+.theme-toggle{width:36px;height:36px;border-radius:var(--r-full);border:1px solid var(--border);display:grid;place-items:center;transition:all var(--t);color:var(--muted)}
+.theme-toggle:hover{background:var(--offset);color:var(--text)}
+@media(max-width:720px){.header-nav{display:none}}
+
+/* ─── Hero ─── */
+.hero{padding-block:var(--s-20) var(--s-14);border-bottom:1px solid var(--divider)}
+.eyebrow{display:inline-flex;align-items:center;gap:var(--s-2);font-size:var(--xs);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:var(--s-6)}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:var(--r-full);background:var(--red)}
+.hero h1{font-size:var(--hero);font-weight:900;letter-spacing:-.05em;margin-bottom:var(--s-5);line-height:1}
+.hero h1 span{display:block;font-size:var(--2xl);color:var(--faint);font-weight:400;letter-spacing:.02em;margin-top:var(--s-2)}
+.hero-lede{font-size:var(--lg);max-width:58ch;line-height:1.55}
+.hero-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:var(--s-6);margin-top:var(--s-10);padding-top:var(--s-8);border-top:1px solid var(--divider)}
+.hero-meta .k{font-size:var(--xs);color:var(--faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:var(--s-1)}
+.hero-meta .v{font-size:var(--base);font-weight:500}
+.category-badge{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-3);border-radius:var(--r-full);font-size:var(--xs);font-weight:600;background:var(--red-light);color:var(--red);border:1px solid color-mix(in oklab,var(--red) 20%,transparent)}
+
+/* ─── Секции ─── */
+.block{padding-block:var(--s-20);border-bottom:1px solid var(--divider)}
+.block:last-child{border-bottom:0}
+.section-head{display:grid;grid-template-columns:180px 1fr;gap:var(--s-12);margin-bottom:var(--s-10)}
+@media(max-width:720px){.section-head{grid-template-columns:1fr;gap:var(--s-3)}}
+.section-index{font-size:var(--xs);color:var(--faint);letter-spacing:.16em;text-transform:uppercase;padding-top:.25rem}
+.section-title{font-size:var(--xl);margin-bottom:var(--s-3)}
+.section-desc{font-size:var(--base)}
+
+/* ─── Stat bar ─── */
+.stat-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--s-4);margin-bottom:var(--s-8)}
+.stat-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-5) var(--s-6);box-shadow:var(--shadow-sm)}
+.stat-label{font-size:var(--xs);color:var(--faint);text-transform:uppercase;letter-spacing:.1em;margin-bottom:var(--s-1)}
+.stat-value{font-size:var(--lg);font-weight:700}
+.stat-sub{font-size:var(--xs);color:var(--muted);margin-top:2px}
+
+/* ─── Две версии — Smoked vs Unsmoked ─── */
+.version-split{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);margin-bottom:var(--s-8)}
+@media(max-width:640px){.version-split{grid-template-columns:1fr}}
+.version-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-2xl);padding:var(--s-8);box-shadow:var(--shadow-sm);transition:all var(--t)}
+.version-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.version-label{font-size:var(--xs);text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-bottom:var(--s-4)}
+.version-big{font-size:var(--2xl);font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:var(--s-4)}
+.version-desc{font-size:var(--sm);color:var(--muted);line-height:1.6;margin-bottom:var(--s-4)}
+.version-notes{display:grid;gap:var(--s-2)}
+.v-note{display:flex;align-items:baseline;gap:var(--s-2);font-size:var(--sm);color:var(--muted)}
+.v-note::before{content:'—';color:var(--faint);flex-shrink:0}
+
+/* ─── Taste profile ─── */
+.taste-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);margin-bottom:var(--s-8)}
+@media(max-width:640px){.taste-grid{grid-template-columns:1fr}}
+.taste-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);box-shadow:var(--shadow-sm)}
+.taste-card-label{font-size:var(--xs);text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--faint);margin-bottom:var(--s-4)}
+.taste-bar-wrap{display:grid;gap:var(--s-3)}
+.taste-row{display:grid;grid-template-columns:100px 1fr 28px;align-items:center;gap:var(--s-3)}
+.taste-name{font-size:var(--sm);color:var(--muted)}
+.taste-track{height:6px;background:var(--offset-2);border-radius:var(--r-full);overflow:hidden}
+.taste-fill{height:100%;border-radius:var(--r-full);transition:width .7s cubic-bezier(.16,1,.3,1)}
+.taste-num{font-size:var(--xs);color:var(--faint);font-weight:600;text-align:right}
+
+/* ─── История ─── */
+.history-timeline{display:grid;gap:0;position:relative;margin-top:var(--s-6)}
+.history-timeline::before{content:'';position:absolute;left:19px;top:8px;bottom:8px;width:1px;background:var(--divider)}
+.timeline-item{display:grid;grid-template-columns:40px 1fr;gap:var(--s-5);padding-bottom:var(--s-8);position:relative}
+.timeline-item:last-child{padding-bottom:0}
+.t-dot{width:10px;height:10px;border-radius:var(--r-full);background:var(--red);margin-top:6px;margin-left:15px;flex-shrink:0;position:relative;z-index:1;border:2px solid var(--bg)}
+.t-era{font-size:var(--xs);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.1em;margin-bottom:var(--s-1)}
+.t-text{font-size:var(--sm);color:var(--muted);line-height:1.6}
+
+/* ─── Эффекты ─── */
+.effects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-4)}
+@media(max-width:780px){.effects-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.effects-grid{grid-template-columns:1fr}}
+.effect-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);box-shadow:var(--shadow-sm);transition:all var(--t)}
+.effect-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.effect-icon{font-size:1.5rem;margin-bottom:var(--s-3);line-height:1}
+.effect-card h3{font-size:var(--base);margin-bottom:var(--s-2);font-weight:600}
+.effect-card p{font-size:var(--sm);max-width:none}
+.effect-intensity{display:inline-flex;align-items:center;gap:4px;margin-top:var(--s-3)}
+.dot-fill{width:8px;height:8px;border-radius:var(--r-full);background:var(--red)}
+.dot-empty{width:8px;height:8px;border-radius:var(--r-full);background:var(--offset-2)}
+
+/* ─── Brewing tabs ─── */
+.brewing-tabs{display:flex;gap:var(--s-2);margin-bottom:var(--s-6);background:var(--offset);border-radius:var(--r-xl);padding:var(--s-1);flex-wrap:wrap}
+.brew-tab{padding:var(--s-2) var(--s-4);border-radius:var(--r-lg);font-size:var(--sm);font-weight:500;color:var(--muted);cursor:pointer;transition:all var(--t);border:none;background:none}
+.brew-tab.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.brew-tab:hover:not(.active){color:var(--text)}
+.brew-panel{display:none}
+.brew-panel.active{display:block}
+
+.brew-layout{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-8)}
+@media(max-width:720px){.brew-layout{grid-template-columns:1fr}}
+
+.brew-params{display:grid;gap:var(--s-3)}
+.brew-param{display:grid;grid-template-columns:130px 1fr;align-items:start;gap:var(--s-4);padding:var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg)}
+.bp-label{font-size:var(--xs);color:var(--faint);text-transform:uppercase;letter-spacing:.1em;font-weight:600;padding-top:2px}
+.bp-value{font-size:var(--sm);font-weight:600;color:var(--text)}
+.bp-note{font-size:var(--xs);color:var(--muted);margin-top:2px}
+
+.brew-steps{display:grid;gap:var(--s-3)}
+.brew-step{display:grid;grid-template-columns:28px 1fr;gap:var(--s-4);align-items:start;padding:var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);transition:all var(--t)}
+.brew-step:hover{border-color:var(--red);background:color-mix(in oklab,var(--red) 3%,var(--surface))}
+.step-num{width:28px;height:28px;border-radius:var(--r-full);background:var(--offset-2);display:grid;place-items:center;font-size:var(--xs);font-weight:700;color:var(--muted);flex-shrink:0}
+.brew-step.active-step .step-num{background:var(--red);color:var(--inverse)}
+.step-text{font-size:var(--sm);color:var(--muted);padding-top:4px;line-height:1.5}
+
+/* ─── Температура ─── */
+.temp-visual{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);margin-top:var(--s-6)}
+.temp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s-4)}
+.temp-big{font-size:var(--2xl);font-weight:900;letter-spacing:-.04em;line-height:1}
+.temp-track{height:12px;background:linear-gradient(90deg,#4da6d9 0%,#74c97a 40%,#d4952a 75%,#e05050 100%);border-radius:var(--r-full);position:relative;margin-bottom:var(--s-3)}
+.temp-cursor{position:absolute;top:-4px;width:20px;height:20px;border-radius:var(--r-full);background:var(--surface);border:3px solid var(--text);box-shadow:var(--shadow-md);transform:translateX(-50%)}
+.temp-labels{display:flex;justify-content:space-between;font-size:var(--xs);color:var(--faint)}
+
+/* ─── Таблица инфузий ─── */
+.infusions-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden}
+.inf-row{display:grid;grid-template-columns:60px 1fr 90px 80px;gap:var(--s-4);padding:var(--s-4) var(--s-6);border-bottom:1px solid var(--divider);align-items:center;transition:background var(--t)}
+.inf-row:last-child{border-bottom:0}
+.inf-row:hover:not(.inf-head){background:var(--offset)}
+.inf-row.inf-head{background:var(--offset);font-size:var(--xs);color:var(--faint);text-transform:uppercase;letter-spacing:.1em;padding-block:var(--s-3)}
+.inf-num{font-weight:700;font-size:var(--sm)}
+.inf-color{display:flex;align-items:center;gap:var(--s-2);font-size:var(--sm);color:var(--muted)}
+.color-dot{width:12px;height:12px;border-radius:var(--r-full);flex-shrink:0}
+.inf-time{font-size:var(--sm);font-weight:600}
+.inf-note{font-size:var(--xs);color:var(--faint)}
+
+/* ─── Callout ─── */
+.callout{background:var(--text);color:var(--inverse);border-radius:var(--r-2xl);padding:var(--s-12) var(--s-16);margin:var(--s-8) 0}
+@media(max-width:720px){.callout{padding:var(--s-8)}}
+.callout-quote{font-size:var(--xl);font-weight:600;letter-spacing:-.02em;line-height:1.4;margin-bottom:var(--s-6)}
+.callout-source{font-size:var(--sm);color:color-mix(in oklab,var(--inverse) 55%,transparent)}
+.callout-mark{font-size:var(--2xl);line-height:1;margin-bottom:var(--s-4);color:color-mix(in oklab,var(--inverse) 30%,transparent)}
+
+/* ─── Похожие чаи ─── */
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--s-4)}
+.compare-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);box-shadow:var(--shadow-sm);transition:all var(--t);cursor:pointer;text-decoration:none;display:block}
+.compare-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color:var(--red)}
+.cc-badge{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-3);border-radius:var(--r-full);font-size:var(--xs);font-weight:600;margin-bottom:var(--s-4)}
+.cc-name{font-size:var(--lg);font-weight:700;margin-bottom:var(--s-2);color:var(--text)}
+.cc-relation{font-size:var(--xs);color:var(--faint);margin-bottom:var(--s-3);text-transform:uppercase;letter-spacing:.08em}
+.cc-desc{font-size:var(--sm);color:var(--muted);line-height:1.5;max-width:none}
+.cc-tags{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-4)}
+.cc-tag{padding:2px var(--s-2);background:var(--offset);border-radius:var(--r-full);font-size:var(--xs);color:var(--muted)}
+
+/* ─── See-also labels ─── */
+.see-also-row{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-6)}
+.see-also-chip{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-full);font-size:var(--sm);color:var(--muted);transition:all var(--t);cursor:pointer}
+.see-also-chip:hover{border-color:var(--text);color:var(--text)}
+.see-also-chip .chip-dot{width:8px;height:8px;border-radius:var(--r-full);flex-shrink:0}
+
+/* ─── Footer ─── */
+.site-footer{padding-block:var(--s-16);border-top:1px solid var(--divider)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap}
+.footer-copy{font-size:var(--xs);color:var(--faint)}
+
+:target{scroll-margin-top:80px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a class="brand" href="#">
+        <svg class="brand-icon" viewBox="0 0 28 28" fill="none" aria-label="Чайная карточка">
+          <path d="M14 3C9 3 5 7.5 5 13c0 4.5 2.5 8.2 6.5 9.5.5.2 1 .3 1.5.4a1 1 0 0 0 .2 0C15.3 22 16 21 16 20c0-1.2-.6-2.2-1.5-3.2C13 15.2 12 13 12 11c0-2 1.5-3.5 3.5-3 1.8.5 3.5 2 3.5 5 0 2-.8 3.8-2 5.2.3.2.6.5.9.8 1.7-1.7 2.6-4 2.6-6 0-5.5-3-10-6.5-10z" fill="currentColor" opacity=".15"/>
+          <path d="M14 4C9.6 4 6 8.4 6 14c0 4.4 2.6 8 6.5 9.2C15 22 17 20 17 17.5c0-2.5-1.5-4.5-3-6C12.5 10 12 8.5 14 7.5c2-.8 4 .5 4 4.5 0 2.2-.7 4.2-1.8 5.7.5.8.8 1.7.8 2.6C19.8 18.5 22 16 22 13c0-5-3.5-9-8-9z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+          <circle cx="14" cy="14" r="2" fill="currentColor" opacity=".4"/>
+        </svg>
+        Чайные карточки
+      </a>
+      <nav class="header-nav" aria-label="Разделы">
+        <a href="#overview">Обзор</a>
+        <a href="#history">История</a>
+        <a href="#effects">Эффекты</a>
+        <a href="#brewing">Заваривание</a>
+        <a href="#similar">Похожие чаи</a>
+      </nav>
+      <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="overview">
+  <div class="container">
+    <div class="eyebrow">
+      <span>Китайский чай · Красный · Первый чёрный чай в истории</span>
+    </div>
+    <h1>正山小种 — Чжэн Шань Сяо Чжун
+      <span>Zhèngshān Xiǎozhǒng · горы Уишань, Фуцзянь</span>
+    </h1>
+    <p class="hero-lede">Родоначальник всех чёрных чаёв мира. Рождённый случайно в горах Тунму в XVII веке, он стал первым полностью ферментированным чаем и проложил путь к Дарджилингу, Цейлону и Ассаму.</p>
+
+    <div class="hero-meta">
+      <div>
+        <div class="k">Тип</div>
+        <div class="v">Красный (чёрный) чай</div>
+      </div>
+      <div>
+        <div class="k">Провинция</div>
+        <div class="v">Фуцзянь (福建)</div>
+      </div>
+      <div>
+        <div class="k">Терруар</div>
+        <div class="v">Деревня Тунму (桐木)</div>
+      </div>
+      <div>
+        <div class="k">История</div>
+        <div class="v">400+ лет (XVII в.)</div>
+      </div>
+      <div>
+        <div class="k">Категория</div>
+        <div class="v"><span class="category-badge">🔴 Красный чай</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- БЛОК 1 — ОБЗОР -->
+<section class="block" id="overview-block">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">01 · Обзор</div>
+      <div>
+        <h2 class="section-title">Две версии одного чая</h2>
+        <p class="section-desc">Чжэн Шань Сяо Чжун — это и традиционный бездымный чай с нотами лонгана и варёной картошки, и знаменитый копчёный Lapsang Souchong. Это два разных стиля одного терруара: оригинал и его экспортный вариант.</p>
+      </div>
+    </div>
+
+    <!-- Stat bar -->
+    <div class="stat-bar">
+      <div class="stat-item">
+        <div class="stat-label">Кофеин</div>
+        <div class="stat-value">40–70 мг</div>
+        <div class="stat-sub">на чашку 200 мл</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Окисление</div>
+        <div class="stat-value">Полное</div>
+        <div class="stat-sub">100% — красный чай</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Лист</div>
+        <div class="stat-value">Сяо Чжун</div>
+        <div class="stat-sub">4–5-й лист побега</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Высота</div>
+        <div class="stat-value">1200–1500 м</div>
+        <div class="stat-sub">один из холоднейших терруаров</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Статус</div>
+        <div class="stat-value">ЮНЕСКО</div>
+        <div class="stat-sub">наследие с 1999 г.</div>
+      </div>
+    </div>
+
+    <!-- Две версии -->
+    <div class="version-split">
+      <div class="version-card">
+        <div class="version-label" style="color:var(--smoke)">🏔️ Бездымный — Оригинал</div>
+        <div class="version-big" style="color:var(--smoke)">正山</div>
+        <p class="version-desc">То, что пьют в самом Китае. Нет ни капли дыма — только природный вкус горного терруара Тунму. Листья сушат в тени при мягком тепле. Вкус деликатный и сложный.</p>
+        <div class="version-notes">
+          <div class="v-note">Лонган, сухофрукты, мёд</div>
+          <div class="v-note">Сладкое послевкусие «хуэйтянь»</div>
+          <div class="v-note">Гладкое тело, цветочные ноты</div>
+          <div class="v-note">Цвет настоя: ярко-янтарный</div>
+        </div>
+      </div>
+      <div class="version-card">
+        <div class="version-label" style="color:var(--red)">🔥 Копчёный — Экспорт (Lapsang)</div>
+        <div class="version-big" style="color:var(--red)">烟熏</div>
+        <p class="version-desc">Создан для длительных морских перевозок в Европу. Листья коптят над сосновыми дровами (马尾松, Pinus massoniana), что даёт тот самый «костровой» аромат.</p>
+        <div class="version-notes">
+          <div class="v-note">Сосна, дым, смола, торф</div>
+          <div class="v-note">Сухофрукты под слоем дыма</div>
+          <div class="v-note">Насыщенное, плотное тело</div>
+          <div class="v-note">Цвет настоя: тёмно-красный</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Вкусовые профили -->
+    <div class="taste-grid">
+      <div class="taste-card">
+        <div class="taste-card-label">Вкусовой профиль — Бездымный</div>
+        <div class="taste-bar-wrap">
+          <div class="taste-row">
+            <div class="taste-name">Дымность</div>
+            <div class="taste-track"><div class="taste-fill" style="width:5%;background:var(--smoke)"></div></div>
+            <div class="taste-num">5</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Сладость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:80%;background:var(--gold)"></div></div>
+            <div class="taste-num">80</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Фруктовость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:75%;background:var(--amber)"></div></div>
+            <div class="taste-num">75</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Цветочность</div>
+            <div class="taste-track"><div class="taste-fill" style="width:60%;background:var(--pine)"></div></div>
+            <div class="taste-num">60</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Терпкость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:30%;background:var(--red)"></div></div>
+            <div class="taste-num">30</div>
+          </div>
+        </div>
+      </div>
+      <div class="taste-card">
+        <div class="taste-card-label">Вкусовой профиль — Копчёный (Lapsang)</div>
+        <div class="taste-bar-wrap">
+          <div class="taste-row">
+            <div class="taste-name">Дымность</div>
+            <div class="taste-track"><div class="taste-fill" style="width:90%;background:var(--smoke)"></div></div>
+            <div class="taste-num">90</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Сладость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:45%;background:var(--gold)"></div></div>
+            <div class="taste-num">45</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Фруктовость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:50%;background:var(--amber)"></div></div>
+            <div class="taste-num">50</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Смолистость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:80%;background:var(--pine)"></div></div>
+            <div class="taste-num">80</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Терпкость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:55%;background:var(--red)"></div></div>
+            <div class="taste-num">55</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- БЛОК 2 — ИСТОРИЯ -->
+<section class="block" id="history">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">02 · История</div>
+      <div>
+        <h2 class="section-title">Случайное изобретение чёрного чая</h2>
+        <p class="section-desc">История Чжэн Шань Сяо Чжун — это история о том, как кризис стал открытием. В конце эпохи Мин солдаты, занявшие деревню Тунму, невольно запустили процесс, изменивший мировую чайную культуру навсегда.</p>
+      </div>
+    </div>
+
+    <div class="history-timeline">
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">Конец эпохи Мин · ~1590–1640-е</div>
+          <p class="t-text">В деревне Тунму в горах Уишань в разгар сезона сбора чая на чайную фабрику пришли солдаты. Урожай зелёного листа остался без обработки. Когда хозяева вернулись, листья начали темнеть и окисляться. Чтобы не потерять всё, фермеры срочно просушили лист над горящими сосновыми дровами. Так случайно возник первый полностью ферментированный — красный — чай.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">XVII век — Голландские торговцы</div>
+          <p class="t-text">Голландская Ост-Индская компания (VOC) первой начала вывозить копчёный чай из Фуцзяни в Европу. Аромат дыма, необычный для Европы, стал экзотическим брендом. По торговым документам VOC, чай уже присутствовал на европейском рынке в начале 1600-х годов.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">XVII–XVIII вв. — Признание в Европе</div>
+          <p class="t-text">Чай полюбился при дворах Европы. В Британии он стал «модным экзотическим напитком» задолго до знакомства с зелёным чаем. Торговое название Lapsang Souchong пришло из фуцзяньского диалекта: «Laaph Sang» (сосновое дерево) + «Su Chong» (малый лист). Именно этот чай дал толчок к развитию всей индустрии чёрного чая.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">XIX век — Мировое распространение</div>
+          <p class="t-text">Производители по всему Китаю начали копировать стиль, создавая более дешёвые версии. Чтобы защитить подлинное происхождение, фуцзяньские фермеры ввели термин «正山» (Чжэн Шань) — «Настоящая гора» — подчёркивая, что только Тунму является аутентичным источником.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">1999–сегодня — Возрождение бездымного стиля</div>
+          <p class="t-text">Предприниматели из Тунму возродили оригинальный бездымный стиль, который был почти забыт. Заповедная зона Тунму получила статус объекта Всемирного наследия ЮНЕСКО в 1999 году как часть заповедника Уишань. Сегодня оба стиля — копчёный и бездымный — производятся и ценятся по всему миру.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-mark">"</div>
+      <div class="callout-quote">Чай с гор Уишань — предок всех чёрных чаёв мира. Всё, что произошло потом в Дарджилинге, Ассаме и на Цейлоне, началось с одной деревни в Фуцзяни.</div>
+      <div class="callout-source">— По материалам торговых документов Голландской Ост-Индской компании (VOC), XVII в.</div>
+    </div>
+  </div>
+</section>
+
+<!-- БЛОК 3 — ЭФФЕКТЫ -->
+<section class="block" id="effects">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">03 · Эффекты</div>
+      <div>
+        <h2 class="section-title">Воздействие на организм</h2>
+        <p class="section-desc">Как полностью окисленный чай, Чжэн Шань Сяо Чжун богат теафлавинами и теарубигинами — соединениями, образующимися именно в процессе ферментации и отсутствующими в зелёном чае.</p>
+      </div>
+    </div>
+
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-icon">⚡</div>
+        <h3>Бодрость и энергия</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Умеренный кофеин (40–70 мг) в сочетании с теанином даёт стабильный подъём без резкого спада. Идеален для утра — мягче кофе, надёжнее зелёного чая.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">🫀</div>
+        <h3>Сердечно-сосудистая система</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Теафлавины и теарубигины снижают уровень LDL-холестерина и поддерживают эластичность сосудов. В традиционной китайской медицине регулярное употребление связывают со снижением риска заболеваний сердца.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">🔥</div>
+        <h3>Пищеварение</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Танины красного чая оказывают противовоспалительный эффект на слизистую кишечника. Традиционно применяется при расстройствах желудка и как «разогревающий» напиток в холодную погоду.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">🛡️</div>
+        <h3>Антиоксиданты</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Полифенолы красного чая нейтрализуют свободные радикалы. Теарубигины — уникальные антиоксиданты, которые есть только в полностью окисленных чаях и не встречаются ни в одном другом продукте.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">🦷</div>
+        <h3>Здоровье зубов</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Фтор и антибактериальные полифенолы подавляют рост бактерий, вызывающих кариес. Регулярное потребление без сахара снижает кариесогенность ротовой флоры.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">🧠</div>
+        <h3>Фокус и ясность</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Теанин смягчает стимулирующее действие кофеина, создавая состояние спокойного сосредоточения. Особенно выражен в бездымном варианте — его чаще пьют в медитативных практиках.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- БЛОК 4 — ЗАВАРИВАНИЕ -->
+<section class="block" id="brewing">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">04 · Заваривание</div>
+      <div>
+        <h2 class="section-title">Способы заваривания</h2>
+        <p class="section-desc">Чжэн Шань Сяо Чжун прощает ошибки — он устойчив к высокой температуре и не горчит при долгом заваривании так сильно, как зелёный чай. Гунфу-метод раскрывает эволюцию вкуса по проливам.</p>
+      </div>
+    </div>
+
+    <div class="brewing-tabs" role="tablist">
+      <button class="brew-tab active" role="tab" aria-selected="true" data-tab="gaiwan">Гайвань (Гунфу)</button>
+      <button class="brew-tab" role="tab" aria-selected="false" data-tab="yixing">Чайник Исин</button>
+      <button class="brew-tab" role="tab" aria-selected="false" data-tab="western">Европейский</button>
+      <button class="brew-tab" role="tab" aria-selected="false" data-tab="milk">С молоком</button>
+    </div>
+
+    <!-- Гайвань -->
+    <div class="brew-panel active" id="panel-gaiwan" role="tabpanel">
+      <div class="brew-layout">
+        <div>
+          <div class="brew-params">
+            <div class="brew-param">
+              <div class="bp-label">Посуда</div>
+              <div>
+                <div class="bp-value">Гайвань 100–150 мл</div>
+                <div class="bp-note">Фарфор — не впитывает аромат</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Количество</div>
+              <div>
+                <div class="bp-value">6–8 г</div>
+                <div class="bp-note">Около 1/3 объёма гайвани</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Температура</div>
+              <div>
+                <div class="bp-value">95–100°C</div>
+                <div class="bp-note">Красный чай — горячая вода</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Инфузии</div>
+              <div>
+                <div class="bp-value">6–10 проливов</div>
+                <div class="bp-note">Лист крупный — раскрывается медленно</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Промывка</div>
+              <div>
+                <div class="bp-value">Опционально</div>
+                <div class="bp-note">5–10 сек, слить — «разбудить» лист</div>
+              </div>
+            </div>
+          </div>
+          <div class="temp-visual">
+            <div class="temp-header">
+              <div>
+                <div class="stat-label">Рабочая температура</div>
+                <div class="temp-big">95–100°C</div>
+              </div>
+              <div style="font-size:var(--sm);color:var(--muted);text-align:right">Бездымный: 90–95°C<br>Копчёный: 95–100°C</div>
+            </div>
+            <div class="temp-track">
+              <div class="temp-cursor" style="left:90%"></div>
+            </div>
+            <div class="temp-labels">
+              <span>60°C</span><span>70°C</span><span>80°C</span><span>90°C</span><span>100°C</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="brew-steps">
+            <div class="brew-step active-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Прогреть посуду</strong> — залить кипятком гайвань и чашку, слить. Холодная посуда «съедает» несколько градусов и первый пролив будет неполным.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Промывка (по желанию)</strong> — 5–10 секунд, слить. Бездымный Чжэн Шань можно пить и с первого пролива: лист чистый, промывка не обязательна.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>1–2-й пролив</strong> — 15–20 секунд. Появится мягкая сладость и первые фруктовые ноты. Копчёный — пряный дым уже в первом проливе.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">4</div>
+              <div class="step-text"><strong>3–5-й пролив</strong> — 20–35 секунд. Пик: у бездымного появится медовый лонган и гладкое тело; у копчёного — плотный дым с фруктовой подложкой.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">5</div>
+              <div class="step-text"><strong>6–8-й пролив</strong> — 40–70 секунд. Чай смягчается. Бездымный даёт чистую, чуть цветочную сладость. Копчёный — дым отступает, проявляется сухофрукт.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">6</div>
+              <div class="step-text"><strong>Финальный пролив</strong> — 2–3 минуты крутым кипятком. Последний «вздох» листа — лёгкий, чистый, с долгим послевкусием.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="infusions-table" style="margin-top:var(--s-8)">
+        <div class="inf-row inf-head">
+          <div>Пролив</div>
+          <div>Цвет (бездымный)</div>
+          <div>Время</div>
+          <div>Акцент вкуса</div>
+        </div>
+        <div class="inf-row">
+          <div class="inf-num">1–2</div>
+          <div class="inf-color"><div class="color-dot" style="background:#f0c060"></div>Золотисто-янтарный</div>
+          <div class="inf-time">15–20 с</div>
+          <div class="inf-note">Свежесть, сладость</div>
+        </div>
+        <div class="inf-row">
+          <div class="inf-num">3–4</div>
+          <div class="inf-color"><div class="color-dot" style="background:#d08030"></div>Тёмный янтарь</div>
+          <div class="inf-time">20–35 с</div>
+          <div class="inf-note">Лонган, мёд, пик</div>
+        </div>
+        <div class="inf-row">
+          <div class="inf-num">5–6</div>
+          <div class="inf-color"><div class="color-dot" style="background:#c06028"></div>Медно-красный</div>
+          <div class="inf-time">35–60 с</div>
+          <div class="inf-note">Гладкость, сухофрукт</div>
+        </div>
+        <div class="inf-row">
+          <div class="inf-num">7–8</div>
+          <div class="inf-color"><div class="color-dot" style="background:#e8a870"></div>Светло-медный</div>
+          <div class="inf-time">60–120 с</div>
+          <div class="inf-note">Цветочный финал</div>
+        </div>
+        <div class="inf-row">
+          <div class="inf-num">9–10</div>
+          <div class="inf-color"><div class="color-dot" style="background:#f0c88a"></div>Светло-золотой</div>
+          <div class="inf-time">2–4 мин</div>
+          <div class="inf-note">Лёгкий, чистый</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Исин -->
+    <div class="brew-panel" id="panel-yixing" role="tabpanel">
+      <div class="brew-layout">
+        <div>
+          <div class="brew-params">
+            <div class="brew-param">
+              <div class="bp-label">Посуда</div>
+              <div>
+                <div class="bp-value">Чайник Хунни / Цзыша</div>
+                <div class="bp-note">Красная глина — идеально для красного чая</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Объём</div>
+              <div>
+                <div class="bp-value">120–200 мл</div>
+                <div class="bp-note">Небольшой — для гунфу</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Количество</div>
+              <div>
+                <div class="bp-value">7–10 г</div>
+                <div class="bp-note">~40–50% объёма чайника</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Температура</div>
+              <div>
+                <div class="bp-value">95–100°C</div>
+                <div class="bp-note">Обливать чайник снаружи</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Особенность</div>
+              <div>
+                <div class="bp-value">Выделить под красный чай</div>
+                <div class="bp-note">Глина «впитывает» профиль со временем</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="brew-steps">
+            <div class="brew-step active-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Прогреть чайник</strong> — залить кипятком, закрыть на 2 минуты. Красная глина хуанлиша проводит тепло иначе, чем фарфор — ей нужно больше времени.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Промыть лист</strong> — 10–15 секунд. Для копчёного Lapsang промывка обязательна — снимает наиболее резкие смолистые компоненты первого пролива.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>Заваривать 15–30 сек</strong> в первых проливах. Глина «смягчает» и «скругляет» вкус — это особенно заметно на копчёном варианте: дым становится менее резким.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">4</div>
+              <div class="step-text"><strong>Обливать снаружи</strong> — поддерживать температуру, поливая кипятком крышку и стенки. Чайник должен быть горячим на ощупь снаружи.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Европейский -->
+    <div class="brew-panel" id="panel-western" role="tabpanel">
+      <div class="brew-layout">
+        <div>
+          <div class="brew-params">
+            <div class="brew-param">
+              <div class="bp-label">Посуда</div>
+              <div>
+                <div class="bp-value">Заварочный чайник</div>
+                <div class="bp-note">300–500 мл с ситечком</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Количество</div>
+              <div>
+                <div class="bp-value">2–4 г на 250 мл</div>
+                <div class="bp-note">Kopчёный — 2 г, бездымный — 3–4 г</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Температура</div>
+              <div>
+                <div class="bp-value">90–95°C</div>
+                <div class="bp-note">Не кипяток — мягче и ароматнее</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Время</div>
+              <div>
+                <div class="bp-value">3–5 минут</div>
+                <div class="bp-note">Копчёный: 3 мин, бездымный: 4–5 мин</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="brew-steps">
+            <div class="brew-step active-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Нагреть воду до 90–95°C</strong> — не кипяток. Для копчёного это принципиально: при 100°C дымные смолы дают резкость.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Заварить 3–5 минут</strong> — накрыть крышкой. Чай дасть насыщенный настой уже через 3 минуты, при 5 — более плотный и тёмный.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>Разлить полностью</strong> — не оставлять в заварнике. 2–3 пролива европейским способом. Копчёный с молоком и без сахара — классика английского чаепития.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- С молоком -->
+    <div class="brew-panel" id="panel-milk" role="tabpanel">
+      <div class="brew-layout">
+        <div>
+          <div class="brew-params">
+            <div class="brew-param">
+              <div class="bp-label">Вариант</div>
+              <div>
+                <div class="bp-value">Только копчёный Lapsang</div>
+                <div class="bp-note">Бездымный с молоком — нежелательно</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Заварка</div>
+              <div>
+                <div class="bp-value">4–5 г на 200 мл</div>
+                <div class="bp-note">Крепче, чем обычно — молоко разбавит</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Молоко</div>
+              <div>
+                <div class="bp-value">Холодное, цельное</div>
+                <div class="bp-note">1/4 чашки, молоко — в чашку первым</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Время</div>
+              <div>
+                <div class="bp-value">4–5 минут</div>
+                <div class="bp-note">Дольше обычного из-за молока</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="brew-steps">
+            <div class="brew-step active-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Заварить крепко</strong> — 4–5 г листа на 200 мл воды при 95°C, 4–5 минут. Копчёный Lapsang с молоком — традиционный английский стиль.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Молоко в чашку первым</strong> — налить холодное молоко в чашку, затем горячий чай. Это правило не только этикета — так молоко не «сворачивается».</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>Без сахара</strong> — копчёный Lapsang с молоком образует натуральную сладость. Сахар перебивает дымные ноты. Попробуйте сначала без.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">4</div>
+              <div class="step-text"><strong>Пейринг</strong> — копчёный с молоком идеален с яйцами, беконом, сыром. Дымный чай и солёная еда — классическая пара, как виски с копчёным лососем.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- БЛОК 5 — ПОХОЖИЕ ЧАИ -->
+<section class="block" id="similar">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">05 · Похожие чаи</div>
+      <div>
+        <h2 class="section-title">Попробуй дальше</h2>
+        <p class="section-desc">Чжэн Шань Сяо Чжун стоит у истоков всей традиции красного (чёрного) чая. Отсюда расходятся пути к другим великим чаям — родственным, производным и конкурирующим.</p>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="cc-badge" style="background:var(--gold-light);color:var(--gold)">🥇 Тот же регион</div>
+        <div class="cc-name">Цзинь Цзюнь Мэй</div>
+        <div class="cc-relation">Потомок из той же деревни</div>
+        <p class="cc-desc">Создан в 2005 году мастерами из Тунму как премиум-версия Чжэн Шань. Только золотые почки, без стебля. Стоит в десятки раз дороже. Вкус: золотистый мёд, яичный желток, карамель.</p>
+        <div class="cc-tags">
+          <span class="cc-tag">Тунму</span>
+          <span class="cc-tag">Премиум</span>
+          <span class="cc-tag">Почки</span>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="cc-badge" style="background:var(--amber-light);color:var(--amber)">🟠 Фуцзянь</div>
+        <div class="cc-name">Дянь Хун (Юньнань)</div>
+        <div class="cc-relation">Родственный красный чай</div>
+        <p class="cc-desc">Красный чай из Юньнани с золотыми почками. Тёплый, солодовый, с нотами какао и сладкого картофеля. Если Чжэн Шань — это деликатность, Дянь Хун — сила и тепло.</p>
+        <div class="cc-tags">
+          <span class="cc-tag">Юньнань</span>
+          <span class="cc-tag">Солодовый</span>
+          <span class="cc-tag">Зимний</span>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="cc-badge" style="background:var(--red-light);color:var(--red)">🔴 Индия</div>
+        <div class="cc-name">Дарджилинг First Flush</div>
+        <div class="cc-relation">Исторический «потомок»</div>
+        <p class="cc-desc">Технология производства красного чая, изобретённая в Тунму, распространилась через британских торговцев в Индию. Дарджилинг — прямой наследник этой традиции, адаптированный к другому терруару.</p>
+        <div class="cc-tags">
+          <span class="cc-tag">Индия</span>
+          <span class="cc-tag">Мускатель</span>
+          <span class="cc-tag">Весенний</span>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="cc-badge" style="background:var(--smoke-light);color:var(--smoke)">💨 Схожий дым</div>
+        <div class="cc-name">Ассам (копчёный)</div>
+        <div class="cc-relation">Альтернатива по копчёности</div>
+        <p class="cc-desc">Крепкий индийский чай с солодовой основой и возможностью копчения. Более доступная альтернатива копчёному Lapsang для тех, кто хочет дымный напиток в ежедневном режиме.</p>
+        <div class="cc-tags">
+          <span class="cc-tag">Индия</span>
+          <span class="cc-tag">Крепкий</span>
+          <span class="cc-tag">Утренний</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- See-also labels -->
+    <div class="see-also-row">
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--gold)"></div>Цзинь Цзюнь Мэй</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--red)"></div>Lapsang Souchong (копчёный)</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--amber)"></div>Дянь Хун</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--pine)"></div>Да Хун Пао</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--smoke)"></div>Дарджилинг</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--faint)"></div>Цзю Цюй Хун Мэй</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--brown)"></div>Кимэнь (Цимэнь)</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--gold-light);border:1px solid var(--gold)"></div>Инь Цзюнь Мэй</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-copy">Чайные карточки — образовательный проект о культуре китайского чая</div>
+      <div class="footer-copy">Фуцзянь · Тунму · 正山小种 · Первый чёрный чай мира</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Dark mode toggle */
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.setAttribute('data-theme', d);
+  function setIcon(theme) {
+    if (!t) return;
+    t.innerHTML = theme === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+  setIcon(d);
+  if (t) {
+    t.addEventListener('click', () => {
+      d = d === 'dark' ? 'light' : 'dark';
+      r.setAttribute('data-theme', d);
+      setIcon(d);
+    });
+  }
+})();
+
+/* Brewing tabs */
+(function(){
+  const tabs = document.querySelectorAll('.brew-tab');
+  const panels = document.querySelectorAll('.brew-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      const panel = document.getElementById('panel-' + target);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+
+/* Taste bars animate on scroll */
+(function(){
+  const bars = document.querySelectorAll('.taste-fill');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const w = el.style.width;
+        el.style.width = '0';
+        requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = w; }));
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => observer.observe(b));
+})();
+</script>
+</body>
+</html>
