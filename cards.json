@@ -70,6 +70,20 @@
       "name": "Жоу Гуй",
       "subtitle": "肉桂 · «Корица» · уишаньский яньча, Фуцзянь",
       "category": "oolong"
+    },
+    {
+      "id": "shu-puer",
+      "file": "shu-puer.html",
+      "name": "Шу Пуэр",
+      "subtitle": "熟普洱 · Зрелый постферментированный пуэр · Юньнань",
+      "category": "puer"
+    },
+    {
+      "id": "sheng-puer",
+      "file": "sheng-puer.html",
+      "name": "Шэн Пуэр",
+      "subtitle": "生普洱 · Сырой постферментированный пуэр · Юньнань",
+      "category": "puer"
     }
   ]
 }

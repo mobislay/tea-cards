@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Пуэр — Карточка китайского чая</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN TOKENS — Chinese Tea Card System
+   Art direction: природа · ферментация · церемония
+   Palette: тёплые земляные тона + один зелёный акцент
+   Typography: Satoshi — единственная гарнитура
+   ═══════════════════════════════════════════════════════ */
+:root,[data-theme="light"]{
+  --bg:#f5f3ef;--surface:#fff;--surface-2:#fafaf8;--offset:#efece7;--offset-2:#e8e4de;
+  --divider:#e6e2dc;--border:#dedad3;
+  --text:#1a1714;--muted:#6b6560;--faint:#a8a49e;--inverse:#fff;
+  /* акценты */
+  --green:#2d7a4f;--green-light:#e8f5ee;
+  --amber:#b5631a;--amber-light:#f7ede1;
+  --teal:#1a6b6b;--teal-light:#e1f0f0;
+  --brown:#7a4a1a;--brown-light:#f2e8dc;
+  --red:#c44b3a;--red-light:#faeae8;
+  --gold:#c4922a;--gold-light:#f7edda;
+  /* тени */
+  --shadow-sm:0 1px 2px rgba(26,23,20,.05);
+  --shadow-md:0 4px 16px rgba(26,23,20,.08);
+  --shadow-lg:0 20px 48px rgba(26,23,20,.10);
+  /* радиусы */
+  --r-sm:.375rem;--r-md:.5rem;--r-lg:.75rem;--r-xl:1rem;--r-2xl:1.5rem;--r-full:9999px;
+  /* отступы */
+  --s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.25rem;--s-6:1.5rem;
+  --s-8:2rem;--s-10:2.5rem;--s-12:3rem;--s-16:4rem;--s-20:5rem;--s-24:6rem;
+  /* переходы */
+  --t:180ms cubic-bezier(.16,1,.3,1);
+  /* типографика */
+  --xs:clamp(.75rem,.7rem + .2vw,.8125rem);
+  --sm:clamp(.875rem,.82rem + .2vw,.9375rem);
+  --base:clamp(1rem,.95rem + .25vw,1.0625rem);
+  --lg:clamp(1.125rem,1rem + .5vw,1.375rem);
+  --xl:clamp(1.5rem,1.2rem + 1vw,2rem);
+  --2xl:clamp(2rem,1.2rem + 2vw,3rem);
+  --hero:clamp(3.5rem,1rem + 8vw,8rem);
+}
+[data-theme="dark"]{
+  --bg:#100f0d;--surface:#171512;--surface-2:#1c1a17;--offset:#211f1b;--offset-2:#282520;
+  --divider:#282520;--border:#322f29;
+  --text:#ede9e3;--muted:#9e9890;--faint:#605c56;--inverse:#100f0d;
+  --green:#5faf7e;--green-light:#1a2e22;
+  --amber:#d4844a;--amber-light:#2e1e0e;
+  --teal:#4da0a0;--teal-light:#0e2020;
+  --brown:#c4844a;--brown-light:#2a1a08;
+  --red:#e07060;--red-light:#2a1210;
+  --gold:#d4a84a;--gold-light:#2a200a;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);--shadow-md:0 4px 16px rgba(0,0,0,.45);--shadow-lg:0 20px 48px rgba(0,0,0,.55);
+}
+/* ─── Reset & Base ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:'Satoshi','Inter',system-ui,sans-serif;font-size:var(--base);line-height:1.6;color:var(--text);background:var(--bg);min-height:100dvh;transition:background var(--t),color var(--t)}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.02em;line-height:1.1}
+p{color:var(--muted);max-width:72ch}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+svg{display:block}
+img{display:block;max-width:100%;height:auto}
+.container{max-width:1100px;margin-inline:auto;padding-inline:var(--s-6)}
+a,button,[role="button"]{transition:color var(--t),background var(--t),border-color var(--t),box-shadow var(--t)}
+
+/* ─── Header ─── */
+.site-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in oklab,var(--bg) 82%,transparent);border-bottom:1px solid var(--divider)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding-block:var(--s-4)}
+.brand{display:flex;align-items:center;gap:var(--s-2);font-weight:700;font-size:var(--base);text-decoration:none;color:var(--text)}
+.brand-icon{width:28px;height:28px;flex-shrink:0}
+.header-nav{display:flex;gap:var(--s-6);font-size:var(--sm);color:var(--muted)}
+.header-nav a{text-decoration:none;transition:color var(--t)}
+.header-nav a:hover{color:var(--text)}
+.theme-toggle{width:36px;height:36px;border-radius:var(--r-full);border:1px solid var(--border);display:grid;place-items:center;transition:all var(--t);color:var(--muted)}
+.theme-toggle:hover{background:var(--offset);color:var(--text)}
+.header-actions{display:flex;align-items:center;gap:var(--s-2)}
+.catalog-link{display:inline-flex;align-items:center;gap:var(--s-2);height:36px;padding:0 var(--s-4);border-radius:var(--r-full);border:1px solid var(--border);font-size:var(--sm);font-weight:500;color:var(--muted);text-decoration:none;transition:all var(--t);white-space:nowrap}
+.catalog-link:hover{background:var(--offset);color:var(--text);border-color:var(--text)}
+.catalog-link svg{width:14px;height:14px;flex-shrink:0;transition:transform var(--t)}
+.catalog-link:hover svg{transform:translateX(-2px)}
+@media(max-width:480px){.catalog-link span{display:none}.catalog-link{padding:0;width:36px;justify-content:center}}
+@media(max-width:720px){.header-nav{display:none}}
+
+/* ─── Hero ─── */
+.hero{padding-block:var(--s-20) var(--s-14);border-bottom:1px solid var(--divider)}
+.eyebrow{display:inline-flex;align-items:center;gap:var(--s-2);font-size:var(--xs);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:var(--s-6)}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:var(--r-full);background:var(--green)}
+.hero h1{font-size:var(--hero);font-weight:900;letter-spacing:-.05em;margin-bottom:var(--s-5);line-height:1}
+.hero h1 span{display:block;font-size:var(--2xl);color:var(--faint);font-weight:400;letter-spacing:.02em;margin-top:var(--s-2)}
+.hero-lede{font-size:var(--lg);max-width:58ch;line-height:1.55}
+.hero-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:var(--s-6);margin-top:var(--s-10);padding-top:var(--s-8);border-top:1px solid var(--divider)}
+.hero-meta .k{font-size:var(--xs);color:var(--faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:var(--s-1)}
+.hero-meta .v{font-size:var(--base);font-weight:500}
+.category-badge{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-3);border-radius:var(--r-full);font-size:var(--xs);font-weight:600;background:var(--green-light);color:var(--green);border:1px solid color-mix(in oklab,var(--green) 20%,transparent)}
+
+/* ─── Секции ─── */
+.block{padding-block:var(--s-20);border-bottom:1px solid var(--divider)}
+.block:last-child{border-bottom:0}
+.section-head{display:grid;grid-template-columns:180px 1fr;gap:var(--s-12);margin-bottom:var(--s-10)}
+@media(max-width:720px){.section-head{grid-template-columns:1fr;gap:var(--s-3)}}
+.section-index{font-size:var(--xs);color:var(--faint);letter-spacing:.16em;text-transform:uppercase;padding-top:.25rem}
+.section-title{font-size:var(--xl);margin-bottom:var(--s-3)}
+.section-desc{font-size:var(--base)}
+
+/* ─── Краткая информация — stat bar ─── */
+.stat-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--s-4);margin-bottom:var(--s-8)}
+.stat-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-5) var(--s-6);box-shadow:var(--shadow-sm)}
+.stat-label{font-size:var(--xs);color:var(--faint);text-transform:uppercase;letter-spacing:.1em;margin-bottom:var(--s-1)}
+.stat-value{font-size:var(--lg);font-weight:700}
+.stat-sub{font-size:var(--xs);color:var(--muted);margin-top:2px}
+
+/* ─── Taste profile ─── */
+.taste-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);margin-bottom:var(--s-8)}
+@media(max-width:640px){.taste-grid{grid-template-columns:1fr}}
+.taste-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);box-shadow:var(--shadow-sm)}
+.taste-card-label{font-size:var(--xs);text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--faint);margin-bottom:var(--s-4)}
+.taste-bar-wrap{display:grid;gap:var(--s-3)}
+.taste-row{display:grid;grid-template-columns:90px 1fr 28px;align-items:center;gap:var(--s-3)}
+.taste-name{font-size:var(--sm);color:var(--muted)}
+.taste-track{height:6px;background:var(--offset-2);border-radius:var(--r-full);overflow:hidden}
+.taste-fill{height:100%;border-radius:var(--r-full);transition:width .6s cubic-bezier(.16,1,.3,1)}
+.taste-num{font-size:var(--xs);color:var(--faint);font-weight:600;text-align:right}
+
+/* ─── История ─── */
+.history-timeline{display:grid;gap:0;position:relative;margin-top:var(--s-6)}
+.history-timeline::before{content:'';position:absolute;left:19px;top:8px;bottom:8px;width:1px;background:var(--divider)}
+.timeline-item{display:grid;grid-template-columns:40px 1fr;gap:var(--s-5);padding-bottom:var(--s-8);position:relative}
+.timeline-item:last-child{padding-bottom:0}
+.t-dot{width:10px;height:10px;border-radius:var(--r-full);background:var(--green);margin-top:6px;margin-left:15px;flex-shrink:0;position:relative;z-index:1;border:2px solid var(--bg)}
+.t-era{font-size:var(--xs);font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:var(--s-1)}
+.t-text{font-size:var(--sm);color:var(--muted);line-height:1.6}
+
+/* ─── Эффекты ─── */
+.effects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-4)}
+@media(max-width:780px){.effects-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.effects-grid{grid-template-columns:1fr}}
+.effect-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);box-shadow:var(--shadow-sm);transition:all var(--t)}
+.effect-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.effect-icon{font-size:1.5rem;margin-bottom:var(--s-3);line-height:1}
+.effect-card h3{font-size:var(--base);margin-bottom:var(--s-2);font-weight:600}
+.effect-card p{font-size:var(--sm);max-width:none}
+.effect-intensity{display:inline-flex;align-items:center;gap:4px;margin-top:var(--s-3)}
+.dot-fill{width:8px;height:8px;border-radius:var(--r-full);background:var(--green)}
+.dot-empty{width:8px;height:8px;border-radius:var(--r-full);background:var(--offset-2)}
+
+/* ─── Заваривание — главный блок ─── */
+.brewing-tabs{display:flex;gap:var(--s-2);margin-bottom:var(--s-6);background:var(--offset);border-radius:var(--r-xl);padding:var(--s-1)}
+.brew-tab{padding:var(--s-2) var(--s-4);border-radius:var(--r-lg);font-size:var(--sm);font-weight:500;color:var(--muted);cursor:pointer;transition:all var(--t);border:none;background:none}
+.brew-tab.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.brew-tab:hover:not(.active){color:var(--text)}
+.brew-panel{display:none}
+.brew-panel.active{display:block}
+
+.brew-layout{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-8)}
+@media(max-width:720px){.brew-layout{grid-template-columns:1fr}}
+
+.brew-params{display:grid;gap:var(--s-3)}
+.brew-param{display:grid;grid-template-columns:130px 1fr;align-items:start;gap:var(--s-4);padding:var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg)}
+.bp-label{font-size:var(--xs);color:var(--faint);text-transform:uppercase;letter-spacing:.1em;font-weight:600;padding-top:2px}
+.bp-value{font-size:var(--sm);font-weight:600;color:var(--text)}
+.bp-note{font-size:var(--xs);color:var(--muted);margin-top:2px}
+
+.brew-steps{display:grid;gap:var(--s-3)}
+.brew-step{display:grid;grid-template-columns:28px 1fr;gap:var(--s-4);align-items:start;padding:var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);transition:all var(--t)}
+.brew-step:hover{border-color:var(--green);background:color-mix(in oklab,var(--green) 3%,var(--surface))}
+.step-num{width:28px;height:28px;border-radius:var(--r-full);background:var(--offset-2);display:grid;place-items:center;font-size:var(--xs);font-weight:700;color:var(--muted);flex-shrink:0}
+.brew-step.active-step .step-num{background:var(--green);color:var(--inverse)}
+.step-text{font-size:var(--sm);color:var(--muted);padding-top:4px;line-height:1.5}
+
+/* ─── Температура — визуал ─── */
+.temp-visual{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);margin-top:var(--s-6)}
+.temp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s-4)}
+.temp-big{font-size:var(--2xl);font-weight:900;letter-spacing:-.04em;line-height:1}
+.temp-track{height:12px;background:linear-gradient(90deg,#4da6d9 0%,#74c97a 40%,#d4952a 75%,#e05050 100%);border-radius:var(--r-full);position:relative;margin-bottom:var(--s-3)}
+.temp-cursor{position:absolute;top:-4px;width:20px;height:20px;border-radius:var(--r-full);background:var(--surface);border:3px solid var(--text);box-shadow:var(--shadow-md);transform:translateX(-50%)}
+.temp-labels{display:flex;justify-content:space-between;font-size:var(--xs);color:var(--faint)}
+
+/* ─── Инфузии — таблица ─── */
+.infusions-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden}
+.inf-row{display:grid;grid-template-columns:60px 1fr 90px 80px;gap:var(--s-4);padding:var(--s-4) var(--s-6);border-bottom:1px solid var(--divider);align-items:center;transition:background var(--t)}
+.inf-row:last-child{border-bottom:0}
+.inf-row:hover:not(.inf-head){background:var(--offset)}
+.inf-row.inf-head{background:var(--offset);font-size:var(--xs);color:var(--faint);text-transform:uppercase;letter-spacing:.1em;padding-block:var(--s-3)}
+.inf-num{font-weight:700;font-size:var(--sm)}
+.inf-color{display:flex;align-items:center;gap:var(--s-2);font-size:var(--sm);color:var(--muted)}
+.color-dot{width:12px;height:12px;border-radius:var(--r-full);flex-shrink:0}
+.inf-time{font-size:var(--sm);font-weight:600}
+.inf-note{font-size:var(--xs);color:var(--faint)}
+
+/* ─── Callout-цитата ─── */
+.callout{background:var(--text);color:var(--inverse);border-radius:var(--r-2xl);padding:var(--s-12) var(--s-16);margin:var(--s-8) 0}
+@media(max-width:720px){.callout{padding:var(--s-8)}}
+.callout-quote{font-size:var(--xl);font-weight:600;letter-spacing:-.02em;line-height:1.4;margin-bottom:var(--s-6)}
+.callout-source{font-size:var(--sm);color:color-mix(in oklab,var(--inverse) 55%,transparent)}
+.callout-mark{font-size:var(--2xl);line-height:1;margin-bottom:var(--s-4);color:color-mix(in oklab,var(--inverse) 30%,transparent)}
+
+/* ─── Сравнение с похожими чаями ─── */
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--s-4)}
+.compare-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);box-shadow:var(--shadow-sm);transition:all var(--t);cursor:pointer;text-decoration:none;display:block}
+.compare-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color:var(--green)}
+.cc-badge{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-3);border-radius:var(--r-full);font-size:var(--xs);font-weight:600;margin-bottom:var(--s-4)}
+.cc-name{font-size:var(--lg);font-weight:700;margin-bottom:var(--s-2);color:var(--text)}
+.cc-relation{font-size:var(--xs);color:var(--faint);margin-bottom:var(--s-3);text-transform:uppercase;letter-spacing:.08em}
+.cc-desc{font-size:var(--sm);color:var(--muted);line-height:1.5;max-width:none}
+.cc-tags{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-4)}
+.cc-tag{padding:2px var(--s-2);background:var(--offset);border-radius:var(--r-full);font-size:var(--xs);color:var(--muted)}
+
+/* ─── See-also labels (внизу) ─── */
+.see-also-row{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-6)}
+.see-also-chip{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-full);font-size:var(--sm);color:var(--muted);transition:all var(--t);cursor:pointer}
+.see-also-chip:hover{border-color:var(--text);color:var(--text)}
+.see-also-chip .chip-dot{width:8px;height:8px;border-radius:var(--r-full);flex-shrink:0}
+
+/* ─── Footer ─── */
+.site-footer{padding-block:var(--s-16);border-top:1px solid var(--divider)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap}
+.footer-copy{font-size:var(--xs);color:var(--faint)}
+
+/* ─── Скролл к якорям ─── */
+:target{scroll-margin-top:80px}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     HEADER
+     ════════════════════════════════════ -->
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a class="brand" href="#">
+        <!-- SVG логотип — чайный листок -->
+        <svg class="brand-icon" viewBox="0 0 28 28" fill="none" aria-label="Чайная карточка">
+          <path d="M14 3C9 3 5 7.5 5 13c0 4.5 2.5 8.2 6.5 9.5.5.2 1 .3 1.5.4a1 1 0 0 0 .2 0C15.3 22 16 21 16 20c0-1.2-.6-2.2-1.5-3.2C13 15.2 12 13 12 11c0-2 1.5-3.5 3.5-3 1.8.5 3.5 2 3.5 5 0 2-.8 3.8-2 5.2.3.2.6.5.9.8 1.7-1.7 2.6-4 2.6-6 0-5.5-3-10-6.5-10z" fill="currentColor" opacity=".15"/>
+          <path d="M14 4C9.6 4 6 8.4 6 14c0 4.4 2.6 8 6.5 9.2C15 22 17 20 17 17.5c0-2.5-1.5-4.5-3-6C12.5 10 12 8.5 14 7.5c2-.8 4 .5 4 4.5 0 2.2-.7 4.2-1.8 5.7.5.8.8 1.7.8 2.6C19.8 18.5 22 16 22 13c0-5-3.5-9-8-9z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+          <circle cx="14" cy="14" r="2" fill="currentColor" opacity=".4"/>
+        </svg>
+        Чайные карточки
+      </a>
+      <nav class="header-nav" aria-label="Разделы">
+        <a href="#overview">Обзор</a>
+        <a href="#history">История</a>
+        <a href="#effects">Эффекты</a>
+        <a href="#brewing">Заваривание</a>
+        <a href="#similar">Похожие чаи</a>
+      </nav>
+      <div class="header-actions">
+        <a class="catalog-link" href="index.html" aria-label="Вернуться в каталог"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg><span>Каталог</span></a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ════ HERO ════ -->
+<section class="hero" id="overview">
+  <div class="container">
+    <div class="eyebrow">
+      <span>Китайский чай · Постферментированный · Зрелый</span>
+    </div>
+    <h1>熟普洱 — Шу Пуэр
+      <span>Shu Pu-erh · «Зрелый» · Юньнань, Китай</span>
+    </h1>
+    <p class="hero-lede">Пуэр, готовый сразу. Технология «влажной кучи» (渥堆), изобретённая в 1973 году, позволила за 45–60 дней воссоздать то, что у Шэна занимает десятилетия. Землистый, тёмный, бархатистый — для тех, кто хочет глубину без ожидания.</p>
+    <div class="hero-meta">
+      <div>
+        <div class="k">Тип</div>
+        <div class="v"><span class="category-badge" style="background:var(--brown-light);color:var(--brown);border-color:color-mix(in oklab, var(--brown) 20%, transparent)">熟普 Шу</span></div>
+      </div>
+      <div>
+        <div class="k">Провинция</div>
+        <div class="v">Юньнань</div>
+      </div>
+      <div>
+        <div class="k">Ферментация</div>
+        <div class="v">Ускоренная (渥堆)</div>
+      </div>
+      <div>
+        <div class="k">Форма</div>
+        <div class="v">Блин, точа, рассыпной</div>
+      </div>
+      <div>
+        <div class="k">Выдержка</div>
+        <div class="v">Готов сразу / до 20 лет</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 01 · ОБЗОР ════ -->
+<section class="block" id="overview-block">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">01 · Обзор</div>
+      <div>
+        <h2 class="section-title">Что такое Шу Пуэр</h2>
+        <p class="section-desc">Шу (熟, «зрелый» или «приготовленный») — пуэр, прошедший ускоренную влажную ферментацию. Сырой лист укладывают во влажные кучи и оставляют при контролируемой температуре и влажности на 45–60 дней. Результат — глубокий, мягкий чай без характерной терпкости молодого Шэна.</p>
+      </div>
+    </div>
+
+    <!-- Stat bar -->
+    <div class="stat-bar">
+      <div class="stat-item">
+        <div class="stat-label">Кофеин</div>
+        <div class="stat-value">30–50 мг</div>
+        <div class="stat-sub">на чашку 200 мл</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Теанин</div>
+        <div class="stat-value">Высокий</div>
+        <div class="stat-sub">спокойный фокус</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Ферментация</div>
+        <div class="stat-value">Влажная куча</div>
+        <div class="stat-sub">渥堆, 45–60 дней</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Готов к употреблению</div>
+        <div class="stat-value">Сразу</div>
+        <div class="stat-sub">не нужно ждать</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Температура</div>
+        <div class="stat-value">95–100°C</div>
+        <div class="stat-sub">выдерживает кипяток</div>
+      </div>
+    </div>
+
+    <!-- Вкусовой профиль — только Шу -->
+    <div class="taste-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="taste-card">
+        <div class="taste-card-label">Молодой Шу (1–3 года)</div>
+        <div class="taste-bar-wrap">
+          <div class="taste-row">
+            <div class="taste-name">Землистость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:85%;background:var(--brown)"></div></div>
+            <div class="taste-num">85</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Гриб / Лес</div>
+            <div class="taste-track"><div class="taste-fill" style="width:75%;background:var(--teal)"></div></div>
+            <div class="taste-num">75</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Сладость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:55%;background:var(--green)"></div></div>
+            <div class="taste-num">55</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Горечь</div>
+            <div class="taste-track"><div class="taste-fill" style="width:25%;background:var(--amber)"></div></div>
+            <div class="taste-num">25</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Терпкость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:20%;background:var(--amber)"></div></div>
+            <div class="taste-num">20</div>
+          </div>
+        </div>
+      </div>
+      <div class="taste-card">
+        <div class="taste-card-label">Выдержанный Шу (7+ лет)</div>
+        <div class="taste-bar-wrap">
+          <div class="taste-row">
+            <div class="taste-name">Сладость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:80%;background:var(--green)"></div></div>
+            <div class="taste-num">80</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Слива / Дерево</div>
+            <div class="taste-track"><div class="taste-fill" style="width:70%;background:var(--gold)"></div></div>
+            <div class="taste-num">70</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Шоколад</div>
+            <div class="taste-track"><div class="taste-fill" style="width:65%;background:var(--brown)"></div></div>
+            <div class="taste-num">65</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Землистость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:50%;background:var(--teal)"></div></div>
+            <div class="taste-num">50</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Бархатистость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:90%;background:var(--smoke)"></div></div>
+            <div class="taste-num">90</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 02 · ИСТОРИЯ ════ -->
+<section class="block" id="history">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">02 · История</div>
+      <div>
+        <h2 class="section-title">История Шу Пуэра</h2>
+        <p class="section-desc">Шу Пуэр — молодой изобретатель в семействе пуэров. Его история началась в 1973 году и неразрывно связана с государственной чайной промышленностью Китая.</p>
+      </div>
+    </div>
+
+    <div class="history-timeline">
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">Предыстория · до 1973</div>
+          <p class="t-text">Традиционный «сырой» Шэн Пуэр требовал 10–30 лет выдержки для достижения мягкого вкуса. В 1950–60-е годы государственные фабрики ищут способ ускорить процесс и сделать пуэр доступным для массового рынка Гонконга и Юго-Восточной Азии.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">1973 — Изобретение технологии渥堆</div>
+          <p class="t-text">Чайная фабрика Куньмин (昆明茶厂) разрабатывает технологию «вочэн» (渥堆, влажная куча): ускоренная ферментация за 45–60 дней имитирует десятилетия естественного старения. Рождается Шу Пуэр.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">1975–1980-е — Производство CNNP</div>
+          <p class="t-text">Фабрика Мэнхай (勐海茶厂) начинает массовое производство Шу Пуэра. Знаменитые «блины 7572» становятся эталонным рецептом, который до сих пор копируют производители по всему миру.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">1990-е — Экспансия</div>
+          <p class="t-text">Шу Пуэр завоёвывает рынки Тайваня, Гонконга и диаспоры. В традиционных чайных домах Гонконга (茶楼) его подают как «повседневный» чай к диньсуму — традиция, сохранившаяся до наших дней.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">2008 — Защита происхождения</div>
+          <p class="t-text">Пуэр (и Шу, и Шэн) получает статус защищённого наименования происхождения. Только чай из Юньнани, произведённый по установленным стандартам, может называться «Пуэр». Шу становится отдельной официальной категорией.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-mark">"</div>
+      <div class="callout-quote">Мы не имитировали природу — мы ускорили её. Тот же процесс, то же время — просто другой масштаб.</div>
+      <div class="callout-source">— Мастера-технологи фабрики Куньмин, 1973</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 03 · ЭФФЕКТЫ ════ -->
+s="block" id="effects">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">03 · Эффекты</div>
+      <div>
+        <h2 class="section-title">Воздействие на организм</h2>
+        <p class="section-desc">Пуэр содержит уникальный набор биоактивных соединений. Ферментация трансформирует катехины в более мягкие формы и добавляет пробиотические компоненты, отсутствующие в других чаях.</p>
+      </div>
+    </div>
+
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-icon">🧠</div>
+        <h3>Спокойный фокус</h3>
+        <p class="effect-desc" style="font-size:var(--sm);color:var(--muted)">Сочетание кофеина и теанина даёт мягкую концентрацию без тревожности. Шу особенно мягкий — подходит для вечернего чтения.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">🔥</div>
+        <h3>Пищеварение</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Традиционно используется как «жирорасщепляющий» чай. Ферменты и микроорганизмы поддерживают работу кишечника, снижают ощущение тяжести после жирной пищи.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">❤️</div>
+        <h3>Сердечно-сосудистая</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Исследования показывают снижение LDL-холестерина. Статины (ловастатин), выработанные грибками ферментации, изучаются как функциональный компонент.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">🛡️</div>
+        <h3>Антиоксиданты</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Ферментация снижает количество катехинов, но добавляет теарубигины и галловую кислоту — уникальные антиоксиданты со своим механизмом действия.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">💊</div>
+        <h3>Пробиотики</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Зрелый пуэр содержит живые микроорганизмы (Aspergillus niger, бактерии рода Bacillus), которые поддерживают микробиом кишечника при регулярном употреблении.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">😴</div>
+        <h3>Расслабление</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Хорошо выдержанный Шу (10+ лет) содержит меньше кофеина и больше ГАМК. Некоторые пьют выдержанный пуэр перед сном как расслабляющий ритуал.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     БЛОК 4 — ЗАВАРИВАНИЕ
+     ════════════════════════════════════ -->
+<section class="block" id="brewing">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">04 · Заваривание</div>
+      <div>
+        <h2 class="section-title">Способы заваривания</h2>
+        <p class="section-desc">Пуэр универсален: его заваривают в гайвани, чайнике исин, термосе и даже кипятят в котелке. Каждый метод раскрывает разные грани напитка.</p>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="brewing-tabs" role="tablist" aria-label="Способы заваривания">
+      <button class="brew-tab active" role="tab" aria-selected="true" data-tab="gaiwan">Гайвань (Гунфу)</button>
+      <button class="brew-tab" role="tab" aria-selected="false" data-tab="yixing">Чайник Исин</button>
+      <button class="brew-tab" role="tab" aria-selected="false" data-tab="western">Европейский</button>
+      <button class="brew-tab" role="tab" aria-selected="false" data-tab="boil">Кипячение</button>
+    </div>
+
+    <!-- Гайвань -->
+    <div class="brew-panel active" id="panel-gaiwan" role="tabpanel">
+      <div class="brew-layout">
+        <div>
+          <div class="brew-params">
+            <div class="brew-param">
+              <div class="bp-label">Посуда</div>
+              <div>
+                <div class="bp-value">Гайвань 100–150 мл</div>
+                <div class="bp-note">Фарфор или глина без запаха</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Количество</div>
+              <div>
+                <div class="bp-value">7–10 г</div>
+                <div class="bp-note">~1/3 объёма гайвани</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Температура</div>
+              <div>
+                <div class="bp-value">90–100°C</div>
+                <div class="bp-note">95–100°C (кипяток не страшен)</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Инфузии</div>
+              <div>
+                <div class="bp-value">8–15 проливов</div>
+                <div class="bp-note">Каждый следующий — дольше</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">1-й слив</div>
+              <div>
+                <div class="bp-value">Промывка — слить</div>
+                <div class="bp-note">Смывает пыль, «будит» лист</div>
+              </div>
+            </div>
+          </div>
+          <!-- Temperature visual -->
+          <div class="temp-visual">
+            <div class="temp-header">
+              <div>
+                <div class="stat-label">Рабочая температура воды</div>
+                <div class="temp-big">95°C</div>
+              </div>
+              <div style="font-size:var(--sm);color:var(--muted);text-align:right">Оптимум: 95–100°C</div>
+            </div>
+            <div class="temp-track">
+              <div class="temp-cursor" style="left:88%"></div>
+            </div>
+            <div class="temp-labels">
+              <span>60°C</span><span>70°C</span><span>80°C</span><span>90°C</span><span>100°C</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="brew-steps">
+            <div class="brew-step active-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Прогреть посуду</strong> — залить кипятком гайвань и чашки, слить. Фарфор не должен «забирать» тепло первого пролива.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Промывка чая</strong> — залить горячую воду на 5–10 секунд, немедленно слить. Этот пролив не пьют. Повторить для блочного пуэра.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>1–3-й пролив</strong> — 10–20 секунд. Шу раскрывает землистую мягкость, шоколад и сухофрукты начиная с 3-го пролива.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">4</div>
+              <div class="step-text"><strong>4–7-й пролив</strong> — 20–40 секунд. Пик раскрытия. Именно здесь появляется «хуэйтянь» — сладкое послевкусие в горле.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">5</div>
+              <div class="step-text"><strong>8+ пролив</strong> — увеличивать время на 30–60 сек каждый раз. Хороший пуэр выдаёт 12–15 проливов без потери вкуса.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">6</div>
+              <div class="step-text"><strong>Финальный пролив</strong> — когда чай заметно осветлел, можно залить крутым кипятком и дать настояться 3–5 минут для последнего насыщенного глотка.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Таблица инфузий -->
+      <div class="infusions-table" style="margin-top:var(--s-8)">
+        <div class="inf-row inf-head">
+          <div>Пролив</div>
+          <div>Цвет настоя</div>
+          <div>Время</div>
+          <div>Характер</div>
+        </div>
+        <div class="inf-row">
+          <div class="inf-num">Промывка</div>
+          <div class="inf-color"><div class="color-dot" style="background:#d4a04a"></div>Светло-золотой</div>
+          <div class="inf-time">5–10 с</div>
+          <div class="inf-note">Не пить</div>
+        </div>
+        <div class="inf-row">
+          <div class="inf-num">1–2</div>
+          <div class="inf-color"><div class="color-dot" style="background:#c4803a"></div>Янтарный</div>
+          <div class="inf-time">10–15 с</div>
+          <div class="inf-note">Яркий, открытый</div>
+        </div>
+        <div class="inf-row">
+          <div class="inf-num">3–5</div>
+          <div class="inf-color"><div class="color-dot" style="background:#9a4020"></div>Тёмно-рыжий</div>
+          <div class="inf-time">20–30 с</div>
+          <div class="inf-note">Пик глубины</div>
+        </div>
+        <div class="inf-row">
+          <div class="inf-num">6–8</div>
+          <div class="inf-color"><div class="color-dot" style="background:#6a2a10"></div>Тёмно-красный</div>
+          <div class="inf-time">40–60 с</div>
+          <div class="inf-note">Сладость, гладкость</div>
+        </div>
+        <div class="inf-row">
+          <div class="inf-num">9–12</div>
+          <div class="inf-color"><div class="color-dot" style="background:#b08060"></div>Светло-коричневый</div>
+          <div class="inf-time">90–180 с</div>
+          <div class="inf-note">Мягкий финал</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Исин -->
+    <div class="brew-panel" id="panel-yixing" role="tabpanel">
+      <div class="brew-layout">
+        <div>
+          <div class="brew-params">
+            <div class="brew-param">
+              <div class="bp-label">Посуда</div>
+              <div>
+                <div class="bp-value">Чайник Исин 120–200 мл</div>
+                <div class="bp-note">Идеально — выделенный под пуэр</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Глина</div>
+              <div>
+                <div class="bp-value">Хуанлиша / Цзяонили</div>
+                <div class="bp-note">Пористая глина «поглощает» вкус</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Количество</div>
+              <div>
+                <div class="bp-value">8–12 г</div>
+                <div class="bp-note">~50% объёма чайника</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Температура</div>
+              <div>
+                <div class="bp-value">98–100°C</div>
+                <div class="bp-note">Глина удерживает температуру</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Особенность</div>
+              <div>
+                <div class="bp-value">Не мыть мылом</div>
+                <div class="bp-note">Со временем чайник «приобретает» характер чая</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="brew-steps">
+            <div class="brew-step active-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Разогреть чайник</strong> — залить кипятком, закрыть крышкой на 1 минуту. Глина должна набрать тепло равномерно.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Промыть лист</strong> — 1–2 промывки. Для блочного пуэра — 2 промывки, дать листу «распуститься» после прессования.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>Заваривать коротко</strong> — 15–30 секунд в первых проливах. Глина дополнительно «смягчает» вкус, поэтому времени нужно меньше.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">4</div>
+              <div class="step-text"><strong>Обливать чайник</strong> — поливать кипятком снаружи во время заваривания для поддержания равномерной температуры.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Европейский -->
+    <div class="brew-panel" id="panel-western" role="tabpanel">
+      <div class="brew-layout">
+        <div>
+          <div class="brew-params">
+            <div class="brew-param">
+              <div class="bp-label">Посуда</div>
+              <div>
+                <div class="bp-value">Заварочный чайник</div>
+                <div class="bp-note">300–500 мл с ситечком</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Количество</div>
+              <div>
+                <div class="bp-value">3–5 г на 200 мл</div>
+                <div class="bp-note">Меньше листа, дольше заварка</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Температура</div>
+              <div>
+                <div class="bp-value">90–95°C</div>
+                <div class="bp-note">Не кипяток — мягче вкус</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Время</div>
+              <div>
+                <div class="bp-value">3–5 минут</div>
+                <div class="bp-note">4–5 минут оптимально</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="brew-steps">
+            <div class="brew-step active-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Промыть лист</strong> — залить горячей водой на 30 секунд, слить. Это важно: пуэр часто хранится годами и промывка обязательна.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Заварить 3–5 минут</strong> — накрыть крышкой. Не перемешивать. Шу при 5 минутах даст тёмный, насыщенный настой.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>Разлить полностью</strong> — не оставлять чай в заварнике, иначе следующий пролив будет горьким. 2–3 пролива европейским способом.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Кипячение -->
+    <div class="brew-panel" id="panel-boil" role="tabpanel">
+      <div class="brew-layout">
+        <div>
+          <div class="brew-params">
+            <div class="brew-param">
+              <div class="bp-label">Посуда</div>
+              <div>
+                <div class="bp-value">Керамический / стеклянный ковш</div>
+                <div class="bp-note">Не металл — даёт привкус</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Количество</div>
+              <div>
+                <div class="bp-value">5–8 г на 500 мл</div>
+                <div class="bp-note">Выдержанный Шу 5+ лет — идеально</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Метод</div>
+              <div>
+                <div class="bp-value">Медленный нагрев</div>
+                <div class="bp-note">Не доводить до бурного кипения</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="brew-steps">
+            <div class="brew-step active-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Залить холодной водой</strong> — положить лист в холодную воду. Медленный нагрев извлекает сладость без горечи.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Нагреть до 85°C</strong> — убавить огонь. Поддерживать слабое кипение 5–10 минут. Чайный аромат наполняет комнату.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>Процедить и подавать</strong> — добавить молоко или оставить чистым. Кипячёный пуэр особенно хорош в холодные дни.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     БЛОК 5 — ПОХОЖИЕ ЧАИ
+     ════════════════════════════════════ -->
+<section clas
+
+<!-- ════ 05 · ПОХОЖИЕ ЧАИ ════ -->
+<section class="block" id="similar">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">05 · Похожие чаи</div>
+      <div>
+        <h2 class="section-title">Изучите дальше</h2>
+        <p class="section-desc">Шу Пуэр — вход в мир постферментированных чаёв. Если его мягкая землистость вас увлекла, вот куда двигаться дальше.</p>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="cc-badge" style="background:var(--green-light);color:var(--green)">🟢 Тот же терруар</div>
+        <div class="cc-name">Шэн Пуэр (生普)</div>
+        <div class="cc-relation">Оригинальный пуэр</div>
+        <p class="cc-desc">Тот же юньнаньский лист, но без ускоренной ферментации. Терпкий в молодости, глубокий — в зрелости. Попробуйте оба, чтобы понять, что такое «путь времени» в чае.</p>
+        <div class="cc-tags">
+          <span class="cc-tag">Юньнань</span>
+          <span class="cc-tag">Шэн</span>
+          <span class="cc-tag">Выдержка</span>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="cc-badge" style="background:var(--teal-light);color:var(--teal)">🔵 Тёмный чай</div>
+        <div class="cc-name">Лю Бао (六堡)</div>
+        <div class="cc-relation">Похожая ферментация</div>
+        <p class="cc-desc">Постферментированный тёмный чай из Гуанси. Ещё более землистый и влажный, чем Шу. Традиционно хранится в бамбуковых корзинах. Ближайший «двоюродный брат» Шу Пуэра.</p>
+        <div class="cc-tags">
+          <span class="cc-tag">Гуанси</span>
+          <span class="cc-tag">Ферментация</span>
+          <span class="cc-tag">Землистый</span>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="cc-badge" style="background:var(--amber-light);color:var(--amber)">🟠 Тёмный чай</div>
+        <div class="cc-name">Хэй Ча (Аньхуэй)</div>
+        <div class="cc-relation">Родственный тип</div>
+        <p class="cc-desc">«Тёмный чай» из Хунани и Аньхуэя. Прессуется в колонны (千两茶). Более травянистый и мягкий по сравнению с Шу. Хорошая точка сравнения региональных стилей ферментации.</p>
+        <div class="cc-tags">
+          <span class="cc-tag">Хунань</span>
+          <span class="cc-tag">Прессованный</span>
+          <span class="cc-tag">Мягкий</span>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="cc-badge" style="background:var(--brown-light);color:var(--brown)">🟤 Из Юньнани</div>
+        <div class="cc-name">Дянь Хун (выдержанный)</div>
+        <div class="cc-relation">Тот же регион, другой путь</div>
+        <p class="cc-desc">Юньнаньский красный чай из тех же листьев да-е, но без ферментации. Богатый солодовый вкус с шоколадными нотами — похожая текстура, другой процесс. Идеально, если Шу кажется слишком землистым.</p>
+        <div class="cc-tags">
+          <span class="cc-tag">Юньнань</span>
+          <span class="cc-tag">Красный</span>
+          <span class="cc-tag">Солодовый</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- See-also labels -->
+    <div class="see-also-row">
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--green)"></div>Шэн Пуэр</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--teal)"></div>Лю Бао</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--amber)"></div>Хэй Ча</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--brown)"></div>Дянь Хун</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--gold)"></div>Тибетский чай</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--red)"></div>Цзинь Хуа Фу Ча</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-copy">Чайные карточки — образовательный проект о культуре китайского чая</div>
+      <div class="footer-copy">Юньнань · Пуэр · 普洱茶</div>
+    </div>
+  </div>
+</footer>
+
+
+
+<script>
+/* Dark mode toggle */
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.setAttribute('data-theme', d);
+  function setIcon(theme) {
+    if (!t) return;
+    t.innerHTML = theme === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    t.setAttribute('aria-label', 'Переключить на ' + (theme === 'dark' ? 'светлую' : 'тёмную') + ' тему');
+  }
+  setIcon(d);
+  if (t) {
+    t.addEventListener('click', () => {
+      d = d === 'dark' ? 'light' : 'dark';
+      r.setAttribute('data-theme', d);
+      setIcon(d);
+    });
+  }
+})();
+
+/* Brewing tabs */
+(function(){
+  const tabs = document.querySelectorAll('.brew-tab');
+  const panels = document.querySelectorAll('.brew-panel');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      const panel = document.getElementById('panel-' + target);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+
+/* Taste bars animate on scroll */
+(function(){
+  const bars = document.querySelectorAll('.taste-fill');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const target = entry.target;
+        const w = target.style.width;
+        target.style.width = '0';
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => { target.style.width = w; });
+        });
+        observer.unobserve(target);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => observer.observe(b));
+})();
+</script>
+</body>
+</html>
