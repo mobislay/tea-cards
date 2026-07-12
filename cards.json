@@ -84,6 +84,13 @@
       "name": "Шэн Пуэр",
       "subtitle": "生普洱 · Сырой постферментированный пуэр · Юньнань",
       "category": "puer"
+    },
+    {
+      "id": "dian-hong-song-zhen",
+      "file": "dian-hong-song-zhen.html",
+      "name": "Дянь Хун Сун Чжэнь",
+      "subtitle": "滇红松针 · «Сосновые иглы» · Фэнцин, Юньнань",
+      "category": "red"
     }
   ]
 }
