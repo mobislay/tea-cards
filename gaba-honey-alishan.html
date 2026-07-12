@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>蜜香GABA — Габа Медовая Алишань</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN TOKENS — Чжэн Шань Сяо Чжун Card System
+   Art direction: дым · сосна · горы Уишань · история
+   Palette: тёмно-янтарные, дымчато-коричневые тона + красный акцент
+   ═══════════════════════════════════════════════════════ */
+:root,[data-theme="light"]{
+  --bg:#f5f0eb;--surface:#fff;--surface-2:#faf8f5;--offset:#ede8e0;--offset-2:#e4ddd3;
+  --divider:#e0d9cf;--border:#d8d0c5;
+  --text:#1c1712;--muted:#6e6259;--faint:#a89e93;--inverse:#fff;
+  /* акценты */
+  --red:#c43a2a;--red-light:#faebe8;
+  --amber:#b56020;--amber-light:#f7ead8;
+  --smoke:#5c4f43;--smoke-light:#ede6de;
+  --pine:#2e5e2e;--pine-light:#e5f0e5;
+  --gold:#b8871a;--gold-light:#f5e8cc;
+  --brown:#7a4820;--brown-light:#f2e4d4;
+  /* тени */
+  --shadow-sm:0 1px 2px rgba(28,23,18,.05);
+  --shadow-md:0 4px 16px rgba(28,23,18,.09);
+  --shadow-lg:0 20px 48px rgba(28,23,18,.11);
+  /* радиусы */
+  --r-sm:.375rem;--r-md:.5rem;--r-lg:.75rem;--r-xl:1rem;--r-2xl:1.5rem;--r-full:9999px;
+  /* отступы */
+  --s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.25rem;--s-6:1.5rem;
+  --s-8:2rem;--s-10:2.5rem;--s-12:3rem;--s-16:4rem;--s-20:5rem;--s-24:6rem;
+  --t:180ms cubic-bezier(.16,1,.3,1);
+  /* типографика */
+  --xs:clamp(.75rem,.7rem + .2vw,.8125rem);
+  --sm:clamp(.875rem,.82rem + .2vw,.9375rem);
+  --base:clamp(1rem,.95rem + .25vw,1.0625rem);
+  --lg:clamp(1.125rem,1rem + .5vw,1.375rem);
+  --xl:clamp(1.5rem,1.2rem + 1vw,2rem);
+  --2xl:clamp(2rem,1.2rem + 2vw,3rem);
+  --hero:clamp(3.5rem,1rem + 8vw,8rem);
+}
+[data-theme="dark"]{
+  --bg:#0e0c0a;--surface:#151210;--surface-2:#1a1714;--offset:#1f1c18;--offset-2:#26221d;
+  --divider:#26221d;--border:#302b24;
+  --text:#ece4da;--muted:#9e9086;--faint:#5e5650;--inverse:#0e0c0a;
+  --red:#e06050;--red-light:#2a1210;
+  --amber:#d48040;--amber-light:#2e1a08;
+  --smoke:#b0a090;--smoke-light:#1e1a14;
+  --pine:#5a9a5a;--pine-light:#0e1e0e;
+  --gold:#d4a83c;--gold-light:#2a2008;
+  --brown:#c47840;--brown-light:#2a1808;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow-md:0 4px 16px rgba(0,0,0,.5);--shadow-lg:0 20px 48px rgba(0,0,0,.6);
+}
+/* ─── Reset & Base ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:'Satoshi','Inter',system-ui,sans-serif;font-size:var(--base);line-height:1.6;color:var(--text);background:var(--bg);min-height:100dvh;transition:background var(--t),color var(--t)}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.02em;line-height:1.1}
+p{color:var(--muted);max-width:72ch}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+svg{display:block}
+img{display:block;max-width:100%;height:auto}
+.container{max-width:1100px;margin-inline:auto;padding-inline:var(--s-6)}
+a,button,[role="button"]{transition:color var(--t),background var(--t),border-color var(--t),box-shadow var(--t)}
+
+/* ─── Header ─── */
+.site-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in oklab,var(--bg) 82%,transparent);border-bottom:1px solid var(--divider)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding-block:var(--s-4)}
+.brand{display:flex;align-items:center;gap:var(--s-2);font-weight:700;font-size:var(--base);text-decoration:none;color:var(--text)}
+.brand-icon{width:28px;height:28px;flex-shrink:0}
+.header-nav{display:flex;gap:var(--s-6);font-size:var(--sm);color:var(--muted)}
+.header-nav a{text-decoration:none;transition:color var(--t)}
+.header-nav a:hover{color:var(--text)}
+.theme-toggle{width:36px;height:36px;border-radius:var(--r-full);border:1px solid var(--border);display:grid;place-items:center;transition:all var(--t);color:var(--muted)}
+.theme-toggle:hover{background:var(--offset);color:var(--text)}
+.header-actions{display:flex;align-items:center;gap:var(--s-2)}
+.catalog-link{display:inline-flex;align-items:center;gap:var(--s-2);height:36px;padding:0 var(--s-4);border-radius:var(--r-full);border:1px solid var(--border);font-size:var(--sm);font-weight:500;color:var(--muted);text-decoration:none;transition:all var(--t);white-space:nowrap}
+.catalog-link:hover{background:var(--offset);color:var(--text);border-color:var(--text)}
+.catalog-link svg{width:14px;height:14px;flex-shrink:0;transition:transform var(--t)}
+.catalog-link:hover svg{transform:translateX(-2px)}
+@media(max-width:480px){.catalog-link span{display:none}.catalog-link{padding:0;width:36px;justify-content:center}}
+@media(max-width:720px){.header-nav{display:none}}
+
+/* ─── Hero ─── */
+.hero{padding-block:var(--s-20) var(--s-14);border-bottom:1px solid var(--divider)}
+.eyebrow{display:inline-flex;align-items:center;gap:var(--s-2);font-size:var(--xs);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:var(--s-6)}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:var(--r-full);background:var(--red)}
+.hero h1{font-size:var(--hero);font-weight:900;letter-spacing:-.05em;margin-bottom:var(--s-5);line-height:1}
+.hero h1 span{display:block;font-size:var(--2xl);color:var(--faint);font-weight:400;letter-spacing:.02em;margin-top:var(--s-2)}
+.hero-lede{font-size:var(--lg);max-width:58ch;line-height:1.55}
+.hero-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:var(--s-6);margin-top:var(--s-10);padding-top:var(--s-8);border-top:1px solid var(--divider)}
+.hero-meta .k{font-size:var(--xs);color:var(--faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:var(--s-1)}
+.hero-meta .v{font-size:var(--base);font-weight:500}
+.category-badge{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-3);border-radius:var(--r-full);font-size:var(--xs);font-weight:600;background:var(--red-light);color:var(--red);border:1px solid color-mix(in oklab,var(--red) 20%,transparent)}
+
+/* ─── Секции ─── */
+.block{padding-block:var(--s-20);border-bottom:1px solid var(--divider)}
+.block:last-child{border-bottom:0}
+.section-head{display:grid;grid-template-columns:180px 1fr;gap:var(--s-12);margin-bottom:var(--s-10)}
+@media(max-width:720px){.section-head{grid-template-columns:1fr;gap:var(--s-3)}}
+.section-index{font-size:var(--xs);color:var(--faint);letter-spacing:.16em;text-transform:uppercase;padding-top:.25rem}
+.section-title{font-size:var(--xl);margin-bottom:var(--s-3)}
+.section-desc{font-size:var(--base)}
+
+/* ─── Stat bar ─── */
+.stat-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--s-4);margin-bottom:var(--s-8)}
+.stat-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-5) var(--s-6);box-shadow:var(--shadow-sm)}
+.stat-label{font-size:var(--xs);color:var(--faint);text-transform:uppercase;letter-spacing:.1em;margin-bottom:var(--s-1)}
+.stat-value{font-size:var(--lg);font-weight:700}
+.stat-sub{font-size:var(--xs);color:var(--muted);margin-top:2px}
+
+/* ─── Две версии — Smoked vs Unsmoked ─── */
+.version-split{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);margin-bottom:var(--s-8)}
+@media(max-width:640px){.version-split{grid-template-columns:1fr}}
+.version-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-2xl);padding:var(--s-8);box-shadow:var(--shadow-sm);transition:all var(--t)}
+.version-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.version-label{font-size:var(--xs);text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-bottom:var(--s-4)}
+.version-big{font-size:var(--2xl);font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:var(--s-4)}
+.version-desc{font-size:var(--sm);color:var(--muted);line-height:1.6;margin-bottom:var(--s-4)}
+.version-notes{display:grid;gap:var(--s-2)}
+.v-note{display:flex;align-items:baseline;gap:var(--s-2);font-size:var(--sm);color:var(--muted)}
+.v-note::before{content:'—';color:var(--faint);flex-shrink:0}
+
+/* ─── Taste profile ─── */
+.taste-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);margin-bottom:var(--s-8)}
+@media(max-width:640px){.taste-grid{grid-template-columns:1fr}}
+.taste-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);box-shadow:var(--shadow-sm)}
+.taste-card-label{font-size:var(--xs);text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--faint);margin-bottom:var(--s-4)}
+.taste-bar-wrap{display:grid;gap:var(--s-3)}
+.taste-row{display:grid;grid-template-columns:100px 1fr 28px;align-items:center;gap:var(--s-3)}
+.taste-name{font-size:var(--sm);color:var(--muted)}
+.taste-track{height:6px;background:var(--offset-2);border-radius:var(--r-full);overflow:hidden}
+.taste-fill{height:100%;border-radius:var(--r-full);transition:width .7s cubic-bezier(.16,1,.3,1)}
+.taste-num{font-size:var(--xs);color:var(--faint);font-weight:600;text-align:right}
+
+/* ─── История ─── */
+.history-timeline{display:grid;gap:0;position:relative;margin-top:var(--s-6)}
+.history-timeline::before{content:'';position:absolute;left:19px;top:8px;bottom:8px;width:1px;background:var(--divider)}
+.timeline-item{display:grid;grid-template-columns:40px 1fr;gap:var(--s-5);padding-bottom:var(--s-8);position:relative}
+.timeline-item:last-child{padding-bottom:0}
+.t-dot{width:10px;height:10px;border-radius:var(--r-full);background:var(--red);margin-top:6px;margin-left:15px;flex-shrink:0;position:relative;z-index:1;border:2px solid var(--bg)}
+.t-era{font-size:var(--xs);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.1em;margin-bottom:var(--s-1)}
+.t-text{font-size:var(--sm);color:var(--muted);line-height:1.6}
+
+/* ─── Эффекты ─── */
+.effects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-4)}
+@media(max-width:780px){.effects-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.effects-grid{grid-template-columns:1fr}}
+.effect-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);box-shadow:var(--shadow-sm);transition:all var(--t)}
+.effect-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.effect-icon{font-size:1.5rem;margin-bottom:var(--s-3);line-height:1}
+.effect-card h3{font-size:var(--base);margin-bottom:var(--s-2);font-weight:600}
+.effect-card p{font-size:var(--sm);max-width:none}
+.effect-intensity{display:inline-flex;align-items:center;gap:4px;margin-top:var(--s-3)}
+.dot-fill{width:8px;height:8px;border-radius:var(--r-full);background:var(--red)}
+.dot-empty{width:8px;height:8px;border-radius:var(--r-full);background:var(--offset-2)}
+
+/* ─── Brewing tabs ─── */
+.brewing-tabs{display:flex;gap:var(--s-2);margin-bottom:var(--s-6);background:var(--offset);border-radius:var(--r-xl);padding:var(--s-1);flex-wrap:wrap}
+.brew-tab{padding:var(--s-2) var(--s-4);border-radius:var(--r-lg);font-size:var(--sm);font-weight:500;color:var(--muted);cursor:pointer;transition:all var(--t);border:none;background:none}
+.brew-tab.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.brew-tab:hover:not(.active){color:var(--text)}
+.brew-panel{display:none}
+.brew-panel.active{display:block}
+
+.brew-layout{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-8)}
+@media(max-width:720px){.brew-layout{grid-template-columns:1fr}}
+
+.brew-params{display:grid;gap:var(--s-3)}
+.brew-param{display:grid;grid-template-columns:130px 1fr;align-items:start;gap:var(--s-4);padding:var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg)}
+.bp-label{font-size:var(--xs);color:var(--faint);text-transform:uppercase;letter-spacing:.1em;font-weight:600;padding-top:2px}
+.bp-value{font-size:var(--sm);font-weight:600;color:var(--text)}
+.bp-note{font-size:var(--xs);color:var(--muted);margin-top:2px}
+
+.brew-steps{display:grid;gap:var(--s-3)}
+.brew-step{display:grid;grid-template-columns:28px 1fr;gap:var(--s-4);align-items:start;padding:var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);transition:all var(--t)}
+.brew-step:hover{border-color:var(--red);background:color-mix(in oklab,var(--red) 3%,var(--surface))}
+.step-num{width:28px;height:28px;border-radius:var(--r-full);background:var(--offset-2);display:grid;place-items:center;font-size:var(--xs);font-weight:700;color:var(--muted);flex-shrink:0}
+.brew-step.active-step .step-num{background:var(--red);color:var(--inverse)}
+.step-text{font-size:var(--sm);color:var(--muted);padding-top:4px;line-height:1.5}
+
+/* ─── Температура ─── */
+.temp-visual{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);margin-top:var(--s-6)}
+.temp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s-4)}
+.temp-big{font-size:var(--2xl);font-weight:900;letter-spacing:-.04em;line-height:1}
+.temp-track{height:12px;background:linear-gradient(90deg,#4da6d9 0%,#74c97a 40%,#d4952a 75%,#e05050 100%);border-radius:var(--r-full);position:relative;margin-bottom:var(--s-3)}
+.temp-cursor{position:absolute;top:-4px;width:20px;height:20px;border-radius:var(--r-full);background:var(--surface);border:3px solid var(--text);box-shadow:var(--shadow-md);transform:translateX(-50%)}
+.temp-labels{display:flex;justify-content:space-between;font-size:var(--xs);color:var(--faint)}
+
+/* ─── Таблица инфузий ─── */
+.infusions-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden}
+.inf-row{display:grid;grid-template-columns:60px 1fr 90px 80px;gap:var(--s-4);padding:var(--s-4) var(--s-6);border-bottom:1px solid var(--divider);align-items:center;transition:background var(--t)}
+.inf-row:last-child{border-bottom:0}
+.inf-row:hover:not(.inf-head){background:var(--offset)}
+.inf-row.inf-head{background:var(--offset);font-size:var(--xs);color:var(--faint);text-transform:uppercase;letter-spacing:.1em;padding-block:var(--s-3)}
+.inf-num{font-weight:700;font-size:var(--sm)}
+.inf-color{display:flex;align-items:center;gap:var(--s-2);font-size:var(--sm);color:var(--muted)}
+.color-dot{width:12px;height:12px;border-radius:var(--r-full);flex-shrink:0}
+.inf-time{font-size:var(--sm);font-weight:600}
+.inf-note{font-size:var(--xs);color:var(--faint)}
+
+/* ─── Callout ─── */
+.callout{background:var(--text);color:var(--inverse);border-radius:var(--r-2xl);padding:var(--s-12) var(--s-16);margin:var(--s-8) 0}
+@media(max-width:720px){.callout{padding:var(--s-8)}}
+.callout-quote{font-size:var(--xl);font-weight:600;letter-spacing:-.02em;line-height:1.4;margin-bottom:var(--s-6)}
+.callout-source{font-size:var(--sm);color:color-mix(in oklab,var(--inverse) 55%,transparent)}
+.callout-mark{font-size:var(--2xl);line-height:1;margin-bottom:var(--s-4);color:color-mix(in oklab,var(--inverse) 30%,transparent)}
+
+/* ─── Похожие чаи ─── */
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--s-4)}
+.compare-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-6);box-shadow:var(--shadow-sm);transition:all var(--t);cursor:pointer;text-decoration:none;display:block}
+.compare-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color:var(--red)}
+.cc-badge{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-3);border-radius:var(--r-full);font-size:var(--xs);font-weight:600;margin-bottom:var(--s-4)}
+.cc-name{font-size:var(--lg);font-weight:700;margin-bottom:var(--s-2);color:var(--text)}
+.cc-relation{font-size:var(--xs);color:var(--faint);margin-bottom:var(--s-3);text-transform:uppercase;letter-spacing:.08em}
+.cc-desc{font-size:var(--sm);color:var(--muted);line-height:1.5;max-width:none}
+.cc-tags{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-4)}
+.cc-tag{padding:2px var(--s-2);background:var(--offset);border-radius:var(--r-full);font-size:var(--xs);color:var(--muted)}
+
+/* ─── See-also labels ─── */
+.see-also-row{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-6)}
+.see-also-chip{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-full);font-size:var(--sm);color:var(--muted);transition:all var(--t);cursor:pointer}
+.see-also-chip:hover{border-color:var(--text);color:var(--text)}
+.see-also-chip .chip-dot{width:8px;height:8px;border-radius:var(--r-full);flex-shrink:0}
+
+/* ─── Footer ─── */
+.site-footer{padding-block:var(--s-16);border-top:1px solid var(--divider)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap}
+.footer-copy{font-size:var(--xs);color:var(--faint)}
+
+:target{scroll-margin-top:80px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a class="brand" href="#">
+        <svg class="brand-icon" viewBox="0 0 28 28" fill="none" aria-label="Чайная карточка">
+          <path d="M14 3C9 3 5 7.5 5 13c0 4.5 2.5 8.2 6.5 9.5.5.2 1 .3 1.5.4a1 1 0 0 0 .2 0C15.3 22 16 21 16 20c0-1.2-.6-2.2-1.5-3.2C13 15.2 12 13 12 11c0-2 1.5-3.5 3.5-3 1.8.5 3.5 2 3.5 5 0 2-.8 3.8-2 5.2.3.2.6.5.9.8 1.7-1.7 2.6-4 2.6-6 0-5.5-3-10-6.5-10z" fill="currentColor" opacity=".15"/>
+          <path d="M14 4C9.6 4 6 8.4 6 14c0 4.4 2.6 8 6.5 9.2C15 22 17 20 17 17.5c0-2.5-1.5-4.5-3-6C12.5 10 12 8.5 14 7.5c2-.8 4 .5 4 4.5 0 2.2-.7 4.2-1.8 5.7.5.8.8 1.7.8 2.6C19.8 18.5 22 16 22 13c0-5-3.5-9-8-9z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+          <circle cx="14" cy="14" r="2" fill="currentColor" opacity=".4"/>
+        </svg>
+        Чайные карточки
+      </a>
+      <nav class="header-nav" aria-label="Разделы">
+        <a href="#overview">Обзор</a>
+        <a href="#history">История</a>
+        <a href="#effects">Эффекты</a>
+        <a href="#brewing">Заваривание</a>
+        <a href="#similar">Похожие чаи</a>
+      </nav>
+      <div class="header-actions">
+        <a class="catalog-link" href="index.html" aria-label="Вернуться в каталог">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Каталог</span>
+        </a>
+        <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ════ HERO ════ -->
+<section class="hero" id="overview">
+  <div class="container">
+    <div class="eyebrow">
+      <span>Тайваньский чай · Улун · Анаэробная ферментация</span>
+    </div>
+    <h1>蜜香GABA — Габа Медовая Алишань
+      <span>Honey GABA Oolong · 阿里山 · Тайвань</span>
+    </h1>
+    <p class="hero-lede">Улун с медовым характером и высоким содержанием ГАМК — гамма-аминомасляной кислоты. Технология бескислородной ферментации, открытая японским учёным в 1987 году, превратила высокогорный Алишань в главный мировой источник «функционального» чая для спокойствия и сна.</p>
+    <div class="hero-meta">
+      <div>
+        <div class="k">Тип</div>
+        <div class="v"><span class="category-badge">Улун · GABA</span></div>
+      </div>
+      <div>
+        <div class="k">Регион</div>
+        <div class="v">Алишань, уезд Цзяи</div>
+      </div>
+      <div>
+        <div class="k">Высота</div>
+        <div class="v">1200–1600 м</div>
+      </div>
+      <div>
+        <div class="k">Сорт листа</div>
+        <div class="v">Цин Синь Улун</div>
+      </div>
+      <div>
+        <div class="k">Ферментация</div>
+        <div class="v">Анаэробная, 10 ч</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 01 · ОБЗОР ════ -->
+<section class="block" id="overview-block">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">01 · Обзор</div>
+      <div>
+        <h2 class="section-title">Что такое Габа Медовая</h2>
+        <p class="section-desc">Габа Медовая Алишань — это высокогорный улун сорта Цин Синь, прошедший анаэробную ферментацию в бескислородной среде. В процессе глутаминовая кислота листа почти полностью преобразуется в ГАМК (γ-aminobutyric acid, GABA) — нейромедиатор торможения, ответственный за спокойствие и сон. «Медовая» (蜜香, Ми Сян) — отдельный ароматический профиль: тёплый мёд, цветы орхидеи, лёгкий цитрус.</p>
+      </div>
+    </div>
+
+    <!-- Stat bar -->
+    <div class="stat-bar">
+      <div class="stat-item">
+        <div class="stat-label">ГАМК / 100 г</div>
+        <div class="stat-value">150–300 мг</div>
+        <div class="stat-sub">в обычном чае — 10–40 мг</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Кофеин</div>
+        <div class="stat-value">20–40 мг</div>
+        <div class="stat-sub">ниже стандартного улуна</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Окисление</div>
+        <div class="stat-value">30–50%</div>
+        <div class="stat-sub">частично ферм. улун</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Высота</div>
+        <div class="stat-value">1200–1600 м</div>
+        <div class="stat-sub">высокогорный Алишань</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Анаэробная выдержка</div>
+        <div class="stat-value">10 часов</div>
+        <div class="stat-sub">в атмосфере N₂ / CO₂</div>
+      </div>
+    </div>
+
+    <!-- Вкусовой профиль -->
+    <div class="taste-grid">
+      <div class="taste-card">
+        <div class="taste-card-label">Вкусовой профиль — Медовая версия</div>
+        <div class="taste-bar-wrap">
+          <div class="taste-row">
+            <div class="taste-name">Мёд</div>
+            <div class="taste-track"><div class="taste-fill" style="width:90%;background:var(--gold)"></div></div>
+            <div class="taste-num">90</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Цветочность</div>
+            <div class="taste-track"><div class="taste-fill" style="width:75%;background:var(--pine)"></div></div>
+            <div class="taste-num">75</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Цитрус</div>
+            <div class="taste-track"><div class="taste-fill" style="width:55%;background:var(--amber)"></div></div>
+            <div class="taste-num">55</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Кремовость</div>
+            <div class="taste-track"><div class="taste-fill" style="width:65%;background:var(--smoke)"></div></div>
+            <div class="taste-num">65</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Горечь</div>
+            <div class="taste-track"><div class="taste-fill" style="width:15%;background:var(--red)"></div></div>
+            <div class="taste-num">15</div>
+          </div>
+        </div>
+      </div>
+      <div class="taste-card">
+        <div class="taste-card-label">Классический Габа Алишань (без мёдной обработки)</div>
+        <div class="taste-bar-wrap">
+          <div class="taste-row">
+            <div class="taste-name">Изюм / слива</div>
+            <div class="taste-track"><div class="taste-fill" style="width:80%;background:var(--amber)"></div></div>
+            <div class="taste-num">80</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Карамель</div>
+            <div class="taste-track"><div class="taste-fill" style="width:70%;background:var(--gold)"></div></div>
+            <div class="taste-num">70</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Земля / дерево</div>
+            <div class="taste-track"><div class="taste-fill" style="width:50%;background:var(--brown)"></div></div>
+            <div class="taste-num">50</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Кислинка</div>
+            <div class="taste-track"><div class="taste-fill" style="width:40%;background:var(--pine)"></div></div>
+            <div class="taste-num">40</div>
+          </div>
+          <div class="taste-row">
+            <div class="taste-name">Горечь</div>
+            <div class="taste-track"><div class="taste-fill" style="width:20%;background:var(--red)"></div></div>
+            <div class="taste-num">20</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 02 · ИСТОРИЯ ════ -->
+<section class="block" id="history">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">02 · История</div>
+      <div>
+        <h2 class="section-title">Как появился Габа чай</h2>
+        <p class="section-desc">История GABA-чая начинается не в Китае и не на Тайване — а в японской лаборатории. Путь от научного открытия до медового улуна Алишань занял почти двадцать лет.</p>
+      </div>
+    </div>
+
+    <div class="history-timeline">
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">1984–1987 — Японская лаборатория</div>
+          <p class="t-text">Профессор Тодзиро Цусида (Dr. Tojiro Tsushida) в Национальном чайном исследовательском институте Японии (MAFF) исследует анаэробные методы сохранения продуктов. Чайные листья помещают в бескислородную среду, заполненную азотом. Результат неожиданный: содержание ГАМК в листьях возрастает в десятки раз — с 10–40 мг до 300+ мг на 100 г.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">1987–1989 — Gabaron: первый GABA чай</div>
+          <p class="t-text">Команда Цусиды называет новый чай «Gabaron». Клинические испытания на животных и людях подтверждают гипотензивный эффект. В 1989 году Gabaron поступает в массовое производство в Японии и продаётся в аптеках как функциональный напиток для людей с гипертонией.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">1990-е — Тайвань перенимает технологию</div>
+          <p class="t-text">Тайваньские чаеводы заимствуют японскую технологию и адаптируют её под местный терруар. Высокогорные плантации Алишань — культивар Цин Синь Улун, туман, прохладный воздух, высота 1200–1600 м — дают листу особую концентрацию аминокислот, идеальную для анаэробной обработки.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">2000-е — Появление «Медовой» версии</div>
+          <p class="t-text">Мастера из Алишань начинают производить «Ми Сян» (蜜香, Медовый аромат) — вариант Габа улуна с особым ароматическим профилем. Технология включает повреждение листьев насекомыми (цикадка Jacobiasca formosana) перед анаэробной ферментацией, что запускает выработку медовых терпенов — тот же механизм, что у знаменитого Восточного Красавца (Дун Фан Мэй Жэнь).</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-era">Сегодня — Мировое признание</div>
+          <p class="t-text">Габа Медовая Алишань стала самым узнаваемым GABA-чаем в мире. Научные публикации (в том числе PMC 2019) подтверждают снижение стресса и улучшение вариабельности сердечного ритма после употребления GABA-улуна. Тайвань — признанный мировой лидер производства.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-mark">"</div>
+      <div class="callout-quote">Мы искали способ сохранить свежесть чайного листа. Мы нашли новую категорию напитков.</div>
+      <div class="callout-source">— Профессор Тодзиро Цусида, MAFF Japan, 1987</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 03 · ЭФФЕКТЫ ════ -->
+<section class="block" id="effects">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">03 · Эффекты</div>
+      <div>
+        <h2 class="section-title">Воздействие на организм</h2>
+        <p class="section-desc">ГАМК — главный тормозной нейромедиатор центральной нервной системы. В сочетании с теанином и антиоксидантами улуна она создаёт уникальный эффект: спокойствие без седации, расслабление без отупения.</p>
+      </div>
+    </div>
+
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-icon">😌</div>
+        <h3>Снижение стресса</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Исследование 2019 года (PMC6443991) показало значимое снижение острого стресса и улучшение вариабельности сердечного ритма (HRV) после одной чашки GABA-улуна.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">🌙</div>
+        <h3>Улучшение сна</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">ГАМК сокращает время засыпания и повышает качество сна. В отличие от фармакологических снотворных — без зависимости и утренней вялости. Рекомендован за 1–2 часа до сна.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">🫀</div>
+        <h3>Давление и сосуды</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Первые клинические испытания Gabaron в Японии (1987–1988) подтвердили снижение диастолического давления у людей с гипертонией. Эффект подтверждён в «American Journal of Hypertension» (1995).</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">🧠</div>
+        <h3>Фокус и альфа-волны</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Исследования ЭЭГ показали: ГАМК повышает соотношение альфа:бета волн мозга — состояние «расслабленного внимания», характерное для медитации. Теанин усиливает этот эффект.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">🛡️</div>
+        <h3>Антиоксиданты</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Анаэробная ферментация не снижает содержание катехинов и кофеина. Высокогорный Алишань даёт лист с высокой концентрацией полифенолов — противовоспалительные и антибактериальные свойства сохранены.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+      <div class="effect-card">
+        <div class="effect-icon">🌿</div>
+        <h3>Мягкая энергия</h3>
+        <p style="font-size:var(--sm);color:var(--muted)">Кофеин — 20–40 мг на чашку (в 2 раза меньше кофе) — в сочетании с ГАМК и теанином даёт мягкий, ровный подъём без тревожности. Идеален вечером или во время работы в «тихом» режиме.</p>
+        <div class="effect-intensity">
+          <div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-fill"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 04 · ЗАВАРИВАНИЕ ════ -->
+<section class="block" id="brewing">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">04 · Заваривание</div>
+      <div>
+        <h2 class="section-title">Способы заваривания</h2>
+        <p class="section-desc">Температура — ключевой параметр. Высокая (90–95°C) максимизирует высвобождение ГАМК. Низкая (60–70°C) даёт более мягкий, масляный вкус с акцентом на теанин и флавоноиды. Выбирайте в зависимости от цели.</p>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="brewing-tabs" role="tablist" aria-label="Способы заваривания">
+      <button class="brew-tab active" role="tab" aria-selected="true" data-tab="gaiwan">Гайвань (Гунфу)</button>
+      <button class="brew-tab" role="tab" aria-selected="false" data-tab="yixing">Чайник Исин</button>
+      <button class="brew-tab" role="tab" aria-selected="false" data-tab="cold">Холодное / Низкотемп.</button>
+      <button class="brew-tab" role="tab" aria-selected="false" data-tab="western">Европейский</button>
+    </div>
+
+    <!-- Гайвань -->
+    <div class="brew-panel active" id="panel-gaiwan" role="tabpanel">
+      <div class="brew-layout">
+        <div>
+          <div class="brew-params">
+            <div class="brew-param">
+              <div class="bp-label">Посуда</div>
+              <div>
+                <div class="bp-value">Гайвань 100–150 мл</div>
+                <div class="bp-note">Фарфор, стекло или глина без запаха</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Количество</div>
+              <div>
+                <div class="bp-value">6–8 г</div>
+                <div class="bp-note">~4–5% от объёма воды</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Температура</div>
+              <div>
+                <div class="bp-value">90–95°C</div>
+                <div class="bp-note">Максимум ГАМК; для нежности — 85°C</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Проливов</div>
+              <div>
+                <div class="bp-value">8–10</div>
+                <div class="bp-note">Мёд раскрывается с 3–4 пролива</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Первый пролив</div>
+              <div>
+                <div class="bp-value">5–10 сек (омовение)</div>
+                <div class="bp-note">Пыль, раскрытие листа</div>
+              </div>
+            </div>
+          </div>
+          <div class="temp-visual">
+            <div class="temp-header">
+              <div><div class="stat-label">Оптимальная температура</div></div>
+              <div class="temp-big">90–95°C</div>
+              <div style="font-size:var(--sm);color:var(--muted);text-align:right">ГАМК max: 95°C<br>Нежность: 85°C</div>
+            </div>
+            <div class="temp-track">
+              <div class="temp-cursor" style="left:88%"></div>
+            </div>
+            <div class="temp-labels">
+              <span>60°C</span><span>70°C</span><span>80°C</span><span>90°C</span><span>100°C</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="brew-steps">
+            <div class="brew-step active-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Разогреть гайвань кипятком</strong>, слить воду. Положить 6–8 г листа. Сухой лист должен пахнуть мёдом и цветами — это знак качества.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Омовение 5–10 секунд</strong> — залить 90°C, немедленно слить. Это раскрывает листья и убирает пыль. Не выливайте: можно согреть чашки.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>1–2-й пролив: 15–20 секунд.</strong> Цвет — светло-янтарный. Вкус — деликатный, цветочный, с едва заметным мёдом. ГАМК уже активна.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">4</div>
+              <div class="step-text"><strong>3–5-й пролив: 20–35 секунд.</strong> Медовые ноты становятся ярче. Появляется кремовость и лёгкая фруктовость (груша, изюм). Пик вкуса.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">5</div>
+              <div class="step-text"><strong>6–10-й пролив: +15–20 сек каждый.</strong> Чай светлеет, вкус становится слаще и мягче. Медовое послевкусие сохраняется до 8–10 пролива.</div>
+            </div>
+          </div>
+
+          <!-- Таблица проливов -->
+          <div class="infusions-table" style="margin-top:var(--s-8)">
+            <div class="inf-row inf-head">
+              <div>Пролив</div><div>Цвет</div><div>Время</div><div>Примечание</div>
+            </div>
+            <div class="inf-row">
+              <div class="inf-num">1–2</div>
+              <div class="inf-color"><div class="color-dot" style="background:#f5d878"></div>Светло-янтарный</div>
+              <div class="inf-time">15–20 сек</div>
+              <div class="inf-note">Цветок, деликатность</div>
+            </div>
+            <div class="inf-row">
+              <div class="inf-num">3–5</div>
+              <div class="inf-color"><div class="color-dot" style="background:#d4a030"></div>Янтарно-золотой</div>
+              <div class="inf-time">20–35 сек</div>
+              <div class="inf-note">Мёд, груша, пик</div>
+            </div>
+            <div class="inf-row">
+              <div class="inf-num">6–8</div>
+              <div class="inf-color"><div class="color-dot" style="background:#e8c870"></div>Золотистый</div>
+              <div class="inf-time">40–60 сек</div>
+              <div class="inf-note">Сладкость, мягкость</div>
+            </div>
+            <div class="inf-row">
+              <div class="inf-num">9–10</div>
+              <div class="inf-color"><div class="color-dot" style="background:#f0dda0"></div>Бледно-золотой</div>
+              <div class="inf-time">1–2 мин</div>
+              <div class="inf-note">Финальная сладость</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Исин -->
+    <div class="brew-panel" id="panel-yixing" role="tabpanel">
+      <div class="brew-layout">
+        <div>
+          <div class="brew-params">
+            <div class="brew-param">
+              <div class="bp-label">Посуда</div>
+              <div>
+                <div class="bp-value">Чайник Исин 120–200 мл</div>
+                <div class="bp-note">Исин поглощает аромат — выделите чайник только под Габа</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Количество</div>
+              <div>
+                <div class="bp-value">6–8 г</div>
+                <div class="bp-note">40–50% объёма</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Температура</div>
+              <div>
+                <div class="bp-value">90–95°C</div>
+                <div class="bp-note">Глина удерживает тепло, не перегревайте</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Проливов</div>
+              <div>
+                <div class="bp-value">6–8</div>
+                <div class="bp-note">Глина смягчает вкус, делает его глубже</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="brew-steps">
+            <div class="brew-step active-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Прогреть чайник кипятком</strong>, слить. Исин накапливает тепло — это важно для стабильного заваривания.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Первый пролив — омовение 10 сек.</strong> Исиновый чайник раскрывает медовый аромат Габа особенно глубоко: глина «дышит» и даёт объём.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>2–5-й пролив: 20–40 секунд.</strong> Медово-фруктовые ноты в исине становятся более округлыми и насыщенными, чем в гайвани. Рекомендован для вечернего чаепития.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Холодное -->
+    <div class="brew-panel" id="panel-cold" role="tabpanel">
+      <div class="brew-layout">
+        <div>
+          <div class="brew-params">
+            <div class="brew-param">
+              <div class="bp-label">Посуда</div>
+              <div>
+                <div class="bp-value">Кувшин / бутылка</div>
+                <div class="bp-note">Стекло или фарфор</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Количество</div>
+              <div>
+                <div class="bp-value">3–4 г на 500 мл</div>
+                <div class="bp-note">Холодное заваривание — более мягко</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Температура</div>
+              <div>
+                <div class="bp-value">60–70°C или холодная</div>
+                <div class="bp-note">Ниже ГАМК, больше теанина и флавоноидов</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Время</div>
+              <div>
+                <div class="bp-value">4–8 ч (холодная)</div>
+                <div class="bp-note">Или 3–5 мин при 70°C</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="brew-steps">
+            <div class="brew-step active-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Холодная заварка:</strong> 3–4 г листа залить 500 мл холодной воды, убрать в холодильник на 4–8 часов. Вкус — деликатный, масляный, сладкий. Меньше ГАМК, больше нежности.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Тёплая низкотемпературная (70°C):</strong> 3–5 минут. Компромисс — и ГАМК сохраняется, и вкус мягче. Идеально для тех, кто только знакомится с чаем.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>Примечание:</strong> чем выше температура, тем больше ГАМК высвобождается в настой. При 25–50°C концентрация ГАМК минимальна — чай «медовый», но функциональный эффект снижен.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Европейский -->
+    <div class="brew-panel" id="panel-western" role="tabpanel">
+      <div class="brew-layout">
+        <div>
+          <div class="brew-params">
+            <div class="brew-param">
+              <div class="bp-label">Посуда</div>
+              <div>
+                <div class="bp-value">Чайник 300–500 мл</div>
+                <div class="bp-note">Любой заварочный чайник</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Количество</div>
+              <div>
+                <div class="bp-value">3–4 г на 250 мл</div>
+                <div class="bp-note">Можно заваривать повторно 2–3 раза</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Температура</div>
+              <div>
+                <div class="bp-value">85–90°C</div>
+                <div class="bp-note">Не кипяток — не обжигает нежный лист</div>
+              </div>
+            </div>
+            <div class="brew-param">
+              <div class="bp-label">Время</div>
+              <div>
+                <div class="bp-value">3–5 мин</div>
+                <div class="bp-note">+1 мин на каждый последующий пролив</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="brew-steps">
+            <div class="brew-step active-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Прополоснуть чайник горячей водой.</strong> Положить 3–4 г листа на 250 мл. Не смешивайте с другими чаями в одном заварнике — медовый аромат Габа чувствителен к посторонним запахам.</div>
+            </div>
+            <div class="brew-step active-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Залить 85–90°C, настаивать 3–5 минут.</strong> Процедить. Первая чашка — деликатная и цветочная. Добавление мёда не обязательно: чай уже сладкий от природы.</div>
+            </div>
+            <div class="brew-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>Повторное заваривание:</strong> тот же лист дают 2–3 заварки, каждый раз добавляя 1 минуту. Вкус смягчается, медовые ноты сохраняются до последней чашки.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 05 · ПОХОЖИЕ ЧАИ ════ -->
+<section class="block" id="similar">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-index">05 · Похожие чаи</div>
+      <div>
+        <h2 class="section-title">Изучите дальше</h2>
+        <p class="section-desc">Габа Медовая — точка пересечения GABA-технологии и медового терруара Алишань. Вот четыре чая, которые расширят понимание этого стиля.</p>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="cc-badge" style="background:var(--gold-light);color:var(--gold)">🍵 Тот же терруар</div>
+        <div class="cc-name">Алишань Улун (классический)</div>
+        <div class="cc-relation">Базовый высокогорный улун</div>
+        <p class="cc-desc">Тот же регион, тот же сорт Цин Синь — без анаэробной ферментации. Нежный, сливочный, цветочный. Попробуйте рядом с Габой, чтобы почувствовать, что именно добавляет бескислородная обработка.</p>
+        <div class="cc-tags">
+          <span class="cc-tag">Алишань</span>
+          <span class="cc-tag">Цин Синь</span>
+          <span class="cc-tag">Флоральный</span>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="cc-badge" style="background:var(--amber-light);color:var(--amber)">🌸 Медовый аромат</div>
+        <div class="cc-name">Дун Фан Мэй Жэнь</div>
+        <div class="cc-relation">Тот же «медовый» механизм</div>
+        <p class="cc-desc">«Восточная Красавица» — улун, где медовый аромат возникает из-за укусов цикадки Jacobiasca formosana. Тот же биохимический триггер, что и в Медовой Габе. Сильнее окислен, без ГАМК-эффекта.</p>
+        <div class="cc-tags">
+          <span class="cc-tag">Синьчжу</span>
+          <span class="cc-tag">Цикадка</span>
+          <span class="cc-tag">Медовый</span>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="cc-badge" style="background:var(--pine-light);color:var(--pine)">🧪 Та же технология</div>
+        <div class="cc-name">Габа Красная (Хун Габа)</div>
+        <div class="cc-relation">GABA + красный чай</div>
+        <p class="cc-desc">Та же анаэробная технология, применённая к полностью окисленному красному чаю. Более тёмный, ягодно-пряный, без медового профиля. Более высокое содержание теарубигинов.</p>
+        <div class="cc-tags">
+          <span class="cc-tag">Алишань</span>
+          <span class="cc-tag">Красный</span>
+          <span class="cc-tag">GABA</span>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="cc-badge" style="background:var(--smoke-light);color:var(--smoke)">😴 Эффект сна</div>
+        <div class="cc-name">Хуан Джин Гуй (Золотой Османтус)</div>
+        <div class="cc-relation">Улун для вечернего чаепития</div>
+        <p class="cc-desc">Традиционный улун с цветочным, медово-османтусовым ароматом. Без ГАМК-технологии, но схожий по настроению — нежный, успокаивающий. Альтернатива, если хочется медового вкуса без специфической обработки.</p>
+        <div class="cc-tags">
+          <span class="cc-tag">Фуцзянь</span>
+          <span class="cc-tag">Флоральный</span>
+          <span class="cc-tag">Вечерний</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- See-also labels -->
+    <div class="see-also-row">
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--gold)"></div>Алишань классик</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--amber)"></div>Дун Фан Мэй Жэнь</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--pine)"></div>Габа Красная</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--smoke)"></div>Хуан Джин Гуй</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--red)"></div>Габа Зелёная</div>
+      <div class="see-also-chip"><div class="chip-dot" style="background:var(--teal)"></div>Ли Шань улун</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-copy">Чайные карточки — образовательный проект о культуре китайского чая</div>
+      <div class="footer-copy">Тайвань · Алишань · 蜜香GABA · Медовый улун с высоким содержанием ГАМК</div>
+    </div>
+  </div>
+</footer>
+
+
+
+<script>
+/* Dark mode toggle */
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.setAttribute('data-theme', d);
+  function setIcon(theme) {
+    if (!t) return;
+    t.innerHTML = theme === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+  setIcon(d);
+  if (t) {
+    t.addEventListener('click', () => {
+      d = d === 'dark' ? 'light' : 'dark';
+      r.setAttribute('data-theme', d);
+      setIcon(d);
+    });
+  }
+})();
+
+/* Brewing tabs */
+(function(){
+  const tabs = document.querySelectorAll('.brew-tab');
+  const panels = document.querySelectorAll('.brew-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      const panel = document.getElementById('panel-' + target);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+
+/* Taste bars animate on scroll */
+(function(){
+  const bars = document.querySelectorAll('.taste-fill');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const w = el.style.width;
+        el.style.width = '0';
+        requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = w; }));
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => observer.observe(b));
+})();
+</script>
+</body>
+</html>

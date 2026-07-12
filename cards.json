@@ -91,6 +91,13 @@
       "name": "Дянь Хун Сун Чжэнь",
       "subtitle": "滇红松针 · «Сосновые иглы» · Фэнцин, Юньнань",
       "category": "red"
+    },
+    {
+      "id": "gaba-honey-alishan",
+      "file": "gaba-honey-alishan.html",
+      "name": "Габа Медовая Алишань",
+      "subtitle": "蜜香GABA · Honey GABA Oolong · Алишань, Тайвань",
+      "category": "oolong"
     }
   ]
 }
